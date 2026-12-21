@@ -53,10 +53,11 @@
     const utcDayNumber = (year, monthIndex, day) => Date.UTC(year, monthIndex, day) / 86400000;
 
     function daysMessage(delta) {
-      if (delta < 0) return 'Expired';
-      if (delta === 0) return 'Due today';
-      if (delta === 1) return '1 day left';
-      return `${delta} days left`;
+      const ar = document.documentElement.lang === 'ar';
+      if (delta < 0) return ar ? 'انتهى الموعد' : 'Expired';
+      if (delta === 0) return ar ? 'مستحق اليوم' : 'Due today';
+      if (delta === 1) return ar ? 'يوم واحد متبقٍ' : '1 day left';
+      return ar ? `${delta} يومًا متبقيًا` : `${delta} days left`;
     }
 
     function updateDeadline(dateId, countId, due, today) {
@@ -65,7 +66,7 @@
       const dueDate = new Date(Date.UTC(due.year, due.month, due.day, 12));
       const delta = utcDayNumber(due.year, due.month, due.day) -
         utcDayNumber(today.year, today.month - 1, today.day);
-      dateEl.textContent = shortDateFormatter.format(dueDate);
+      dateEl.textContent = (document.documentElement.lang === 'ar' ? new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }) : shortDateFormatter).format(dueDate);
       countEl.textContent = daysMessage(delta);
       countEl.classList.toggle('is-past', delta < 0);
       countEl.classList.toggle('is-today', delta === 0);
@@ -75,14 +76,17 @@
     function update() {
       const now = new Date();
       const today = londonDateParts(now);
-      byId('deadline-today-date').textContent = dateFormatter.format(now);
-      byId('deadline-uk-time').textContent = timeFormatter.format(now);
+      const isArabic = document.documentElement.lang === 'ar';
+      const liveDateFormatter = isArabic ? new Intl.DateTimeFormat('ar-EG', { timeZone: timezone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : dateFormatter;
+      const liveTimeFormatter = isArabic ? new Intl.DateTimeFormat('ar-EG', { timeZone: timezone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) : timeFormatter;
+      byId('deadline-today-date').textContent = liveDateFormatter.format(now);
+      byId('deadline-uk-time').textContent = liveTimeFormatter.format(now);
 
       // The Self Assessment return shown is for the latest completed tax year.
       const afterTaxYearStart = today.month > 4 || (today.month === 4 && today.day >= 6);
       const saStartYear = afterTaxYearStart ? today.year - 1 : today.year - 2;
       byId('deadline-sa-year').textContent = taxYearLabel(saStartYear);
-      byId('deadline-sa-period').textContent = `Tax year 6 April ${saStartYear} – 5 April ${saStartYear + 1}`;
+      byId('deadline-sa-period').textContent = document.documentElement.lang === 'ar' ? `السنة الضريبية من 6 أبريل ${saStartYear} إلى 5 أبريل ${saStartYear + 1}` : `Tax year 6 April ${saStartYear} – 5 April ${saStartYear + 1}`;
       updateDeadline('deadline-paper-date', 'deadline-paper-count',
         { year: saStartYear + 1, month: 9, day: 31 }, today);
       updateDeadline('deadline-online-date', 'deadline-online-count',
