@@ -1,0 +1,1 @@
+Upload these four files to the ROOT of your lm-accounts-preview GitHub repository, replacing the existing files with the same names. Keep your existing script.js and assets folder unchanged. Commit the changes, then refresh the preview website with Ctrl+F5.
