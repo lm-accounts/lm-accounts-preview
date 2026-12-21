@@ -1,0 +1,1492 @@
+:root{--ink:#292d32;--muted:#697078;--silver:#e8eaec;--line:#d9dcdf;--dark:#34383d;--paper:#f7f8f8;--white:#fff;--accent:#aeb4ba}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#fff;line-height:1.65}h1,h2,h3,.brand b,.footer-brand{font-family:Manrope,sans-serif;letter-spacing:-.04em}a{color:inherit}.site-header{height:88px;padding:0 clamp(20px,6vw,88px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eceeef;background:#fff;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{width:68px;height:55px;object-fit:cover;object-position:center;border-radius:5px}.brand span{display:flex;flex-direction:column;line-height:1.2}.brand b{font-size:19px;letter-spacing:.08em}.brand small{font-size:9px;letter-spacing:.22em;color:#777;margin-top:5px}.nav{display:flex;align-items:center;gap:30px}.nav a{text-decoration:none;font-size:13px;font-weight:600}.nav-cta{padding:11px 18px;border:1px solid #34383d;border-radius:3px}.menu-toggle{display:none;background:none;border:0;font-size:25px}.hero{padding:86px clamp(20px,9vw,140px) 76px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;background:linear-gradient(115deg,#fafafa,#eceeef)}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;color:#737a81}.hero h1{font-size:clamp(45px,6vw,76px);line-height:1.06;margin:18px 0}.hero h1 em{font-style:normal;color:#858c93}.lead{font-size:18px;max-width:540px;color:#626970}.hero-actions{display:flex;align-items:center;gap:25px;margin:30px 0}.button{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:15px 20px;text-decoration:none;font-size:13px;font-weight:700;border-radius:3px;transition:.2s}.button:hover{transform:translateY(-2px)}.primary,.dark{background:#34383d;color:#fff}.text-link{font-size:13px;font-weight:700;text-decoration:none}.trust-line{display:flex;gap:18px;flex-wrap:wrap;color:#687078;font-size:11px}.hero-art{position:relative;max-width:540px}.logo-frame{padding:12px;background:#fff;box-shadow:0 25px 70px #30343a20;transform:rotate(1deg)}.logo-frame img{display:block;width:100%;height:auto}.price-float{position:absolute;right:-18px;bottom:-25px;background:#34383d;color:#fff;padding:18px 27px;display:flex;flex-direction:column;box-shadow:0 12px 30px #0002}.price-float small{font-size:9px;letter-spacing:.13em;color:#d2d5d8}.price-float strong{font:800 36px Manrope}.platform-strip{display:flex;justify-content:center;align-items:center;gap:clamp(15px,3vw,42px);padding:23px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}.platform-strip span{font-size:9px;letter-spacing:.15em;color:#8a9096}.platform-strip b{font-size:16px;color:#555d64}.platform-strip .bolt{color:#438e54}.platform-strip .deliveroo{color:#36a9a0}.section{padding:95px clamp(20px,9vw,140px)}.section-heading{max-width:620px;margin-bottom:42px}.section h2,.pricing h2,.about h2,.contact h2{font-size:clamp(32px,4vw,48px);line-height:1.13;margin:12px 0 15px}.section-heading>p:last-child,.pricing>div>p:last-child{color:var(--muted);max-width:520px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service-card{padding:30px;border:1px solid var(--line);background:#fff;min-height:260px}.service-icon{width:42px;height:42px;border-radius:50%;background:#eceeef;display:grid;place-items:center;font-size:22px;color:#555d64}.service-card h3{font-size:20px;margin:23px 0 8px}.service-card p{font-size:13px;color:var(--muted);min-height:65px}.service-card a{font-size:12px;font-weight:700;text-decoration:none}.pricing{padding:85px clamp(20px,9vw,140px);background:#eef0f1;display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}.price-cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}.price-card{background:#fff;padding:28px;border:1px solid #d8dbde}.price-card.muted{background:#f8f9f9}.price-card>small{font-size:9px;letter-spacing:.15em;font-weight:700;color:#747b82}.amount{font:800 54px Manrope;letter-spacing:-.06em;margin-top:14px}.price-card p{margin:0;color:#687078;font-size:13px}.price-card ul{padding-left:18px;color:#535b62;font-size:12px;line-height:2.2;min-height:105px}.dark{width:100%}.outline{border:1px solid #777f86;width:100%}.steps{padding-top:85px;padding-bottom:90px}.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px}.step-grid article{border-top:1px solid var(--line);padding-top:20px}.step-grid span{font:700 13px Manrope;color:#9299a0}.step-grid h3{font-size:19px}.step-grid p{font-size:13px;color:var(--muted)}.about{background:#f5f6f6;padding:75px clamp(20px,12vw,180px);display:grid;grid-template-columns:.5fr 1.5fr;gap:55px;align-items:center}.about-mark{font:800 clamp(80px,13vw,170px) Manrope;color:#c7cbce;text-shadow:2px 2px #fff,-2px -2px #aeb3b7}.about p{max-width:720px;color:#5e666d}.small-note{font-size:12px}.contact{padding:75px clamp(20px,9vw,140px);background:#34383d;color:#fff;display:flex;justify-content:space-between;gap:40px;align-items:center}.contact .eyebrow{color:#c5c9cd}.contact p:not(.eyebrow){color:#d0d3d6;max-width:650px;font-size:14px}.contact-actions{display:flex;flex-direction:column;gap:15px;min-width:260px}.light{background:#fff;color:#30353a}.mail-link{color:#e4e6e8;font-size:13px}.disclaimer{padding:32px clamp(20px,9vw,140px);background:#f7f8f8}.disclaimer h2{font:700 13px Manrope;letter-spacing:.04em}.disclaimer p{font-size:11px;color:#747b82;max-width:1100px}footer{padding:35px clamp(20px,9vw,140px);background:#25292d;color:#fff;display:flex;align-items:center;gap:20px;flex-wrap:wrap}footer .footer-brand{font-weight:800;letter-spacing:.12em;text-decoration:none}footer>span{font-size:9px;letter-spacing:.2em;color:#aeb4ba}footer div{margin-left:auto;display:flex;gap:20px}footer a{font-size:11px;color:#e1e3e5;text-decoration:none}footer small{width:100%;font-size:10px;color:#9da3a9}@media(max-width:800px){.site-header{height:72px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:71px;left:0;right:0;background:white;padding:20px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);gap:17px}.nav.open{display:flex}.hero{grid-template-columns:1fr;padding-top:60px}.hero-art{max-width:570px;margin:10px auto 15px;width:90%}.service-grid{grid-template-columns:1fr}.service-card{min-height:0}.service-card p{min-height:0}.pricing{grid-template-columns:1fr}.about{grid-template-columns:1fr;gap:10px}.about-mark{font-size:90px}.contact{flex-direction:column;align-items:flex-start}.contact-actions{width:100%}}@media(max-width:520px){.brand img{width:54px;height:44px}.brand b{font-size:16px}.hero{padding-left:22px;padding-right:22px}.hero-actions{align-items:flex-start;flex-direction:column;gap:15px}.trust-line{flex-direction:column;gap:7px}.price-cards{grid-template-columns:1fr}.platform-strip span{width:100%;text-align:center}.step-grid{grid-template-columns:1fr;gap:12px}.step-grid article{padding:15px 0}.section,.pricing,.steps{padding-top:65px;padding-bottom:65px}footer{gap:12px}footer div{width:100%;margin-left:0;flex-wrap:wrap}}
+
+/* LM Accounts accessibility/readability update */
+body{font-size:20px;line-height:1.75}
+.site-header{min-height:96px}
+.brand b{font-size:25px}
+.brand small{font-size:13px}
+.nav a{font-size:18px}
+.eyebrow{font-size:14px}
+.hero{padding-top:100px;padding-bottom:90px}
+.hero h1{font-size:clamp(54px,6.2vw,88px)}
+.lead{font-size:24px;line-height:1.65}
+.button{font-size:18px;padding:19px 26px}
+.text-link{font-size:18px}
+.trust-line{font-size:16px}
+.price-float small{font-size:13px}
+.price-float strong{font-size:42px}
+.platform-strip{gap:clamp(18px,3vw,46px);padding:28px 22px}
+.platform-strip span{font-size:13px}
+.platform-strip b{font-size:21px}
+.section-heading>p:last-child,.pricing>div>p:last-child{font-size:19px}
+.section h2,.pricing h2,.about h2,.contact h2{font-size:clamp(38px,4.2vw,54px)}
+.service-card h3{font-size:24px}
+.service-card p{font-size:19px;line-height:1.7}
+.service-card a{font-size:17px}
+.price-card>small{font-size:13px}
+.price-card p{font-size:19px}
+.price-card ul{font-size:18px}
+.step-grid h3{font-size:23px}
+.step-grid p{font-size:19px}
+.about p{font-size:19px}
+.small-note{font-size:16px}
+.contact p:not(.eyebrow){font-size:20px}
+.mail-link{font-size:19px}
+.disclaimer h2{font-size:16px}
+.disclaimer p{font-size:16px;line-height:1.7}
+footer a{font-size:17px}
+footer>span{font-size:13px}
+footer small{font-size:14px}
+@media(max-width:800px){
+ .site-header{min-height:76px}
+ .nav a{font-size:18px}
+ .hero{padding-top:65px;padding-bottom:65px}
+ .hero h1{font-size:clamp(44px,10vw,64px)}
+ .lead{font-size:20px}
+ .platform-strip b{font-size:18px}
+ .platform-strip span{font-size:12px}
+ .service-card h3{font-size:22px}
+ .service-card p{font-size:18px}
+ .step-grid p{font-size:18px}
+}
+@media(max-width:520px){
+ body{font-size:18px}
+ .brand b{font-size:17px}
+ .brand small{font-size:10px}
+ .hero h1{font-size:46px}
+ .lead{font-size:19px}
+ .button{font-size:17px}
+ .platform-strip b{font-size:17px}
+}
+
+
+/* Founder profile section */
+.about{grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:clamp(32px,6vw,76px)}
+.about-profile{display:flex;flex-direction:column;align-items:center;gap:14px}
+.about-profile img{display:block;width:100%;max-width:360px;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:5px solid #fff;box-shadow:0 14px 38px rgba(35,40,45,.16)}
+.about-profile span{font-size:12px;font-weight:700;letter-spacing:.16em;color:#697178;text-align:center}
+.about-copy h2{margin-top:0}
+@media(max-width:800px){.about{grid-template-columns:1fr;gap:28px}.about-profile img{max-width:330px}}
+
+
+/* LM Accounts founder portrait: compact size override */
+#about.about {
+  grid-template-columns: 130px minmax(0, 1fr) !important;
+  gap: 34px !important;
+  align-items: center !important;
+}
+#about .about-profile {
+  width: 130px !important;
+  max-width: 130px !important;
+  min-width: 0 !important;
+  justify-self: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+#about .about-profile img {
+  display: block !important;
+  width: 104px !important;
+  height: 104px !important;
+  max-width: 104px !important;
+  min-width: 104px !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 6px 18px rgba(35, 40, 45, .12) !important;
+}
+#about .about-profile span {
+  font-size: 9px !important;
+  letter-spacing: .08em !important;
+  text-align: center !important;
+  line-height: 1.3 !important;
+}
+@media (max-width: 800px) {
+  #about.about {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #about .about-profile {
+    width: 110px !important;
+    max-width: 110px !important;
+  }
+  #about .about-profile img {
+    width: 92px !important;
+    height: 92px !important;
+    max-width: 92px !important;
+    min-width: 92px !important;
+  }
+}
+
+
+/* Final readability and compact portrait adjustments */
+body { font-size: 18px; line-height: 1.7; }
+.nav a { font-size: 16px; }
+.eyebrow { font-size: 12px; }
+.lead { font-size: 20px; line-height: 1.65; }
+.button, .text-link { font-size: 16px; }
+.trust-line { font-size: 14px; }
+.platform-strip span { font-size: 12px; }
+.platform-strip b { font-size: 18px; }
+.service-card p { font-size: 16px; line-height: 1.65; }
+.service-card a { font-size: 15px; }
+.price-card p { font-size: 16px; line-height: 1.6; }
+.price-card ul { font-size: 15px; }
+.step-grid p { font-size: 16px; line-height: 1.65; }
+.small-note { font-size: 14px; }
+.contact p:not(.eyebrow) { font-size: 17px; }
+.mail-link { font-size: 16px; }
+footer a { font-size: 14px; }
+footer small { font-size: 12px; }
+
+/* Small founder portrait */
+#about.about {
+  grid-template-columns: 112px minmax(0, 1fr) !important;
+  gap: 30px !important;
+  align-items: center !important;
+}
+#about .about-profile {
+  width: 112px !important;
+  max-width: 112px !important;
+  min-width: 112px !important;
+}
+#about .about-profile img {
+  width: 88px !important;
+  height: 88px !important;
+  max-width: 88px !important;
+  min-width: 88px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border-width: 2px !important;
+}
+@media (max-width: 800px) {
+  #about.about {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #about .about-profile {
+    width: 100px !important;
+    max-width: 100px !important;
+    min-width: 100px !important;
+  }
+  #about .about-profile img {
+    width: 76px !important;
+    height: 76px !important;
+    max-width: 76px !important;
+    min-width: 76px !important;
+  }
+}
+
+
+/* LM Accounts requested updates: wider logo, larger portrait, pricing, referrals and forms page */
+.brand img { width: 92px; height: 58px; object-fit: contain; }
+.price-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.price-card { display: flex; flex-direction: column; }
+.price-card ul { flex: 1; }
+.featured-package { border: 2px solid #7f878e; box-shadow: 0 12px 34px rgba(35,40,45,.08); }
+.featured-package > small { color: #525b63; }
+.referral { padding: 82px clamp(20px,9vw,140px); display: grid; grid-template-columns: .8fr 1.2fr; gap: 52px; align-items: center; background: #f5f6f6; }
+.referral h2 { font: 800 clamp(34px,4vw,50px) Manrope; letter-spacing: -.04em; line-height: 1.14; margin: 12px 0 18px; }
+.referral-copy > p:last-child { color: #626970; font-size: 18px; }
+.referral-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.referral-steps article { border-top: 1px solid #cfd3d6; padding-top: 18px; }
+.referral-steps span { color: #9299a0; font: 700 13px Manrope; }
+.referral-steps h3 { font-size: 19px; margin: 10px 0 6px; }
+.referral-steps p { color: #697078; font-size: 14px; line-height: 1.65; }
+.forms-page { min-height: 66vh; padding: 78px clamp(20px,9vw,140px) 88px; background: linear-gradient(135deg,#fafafa,#eef0f1); }
+.forms-intro { max-width: 760px; margin: 0 auto 42px; text-align: center; }
+.forms-intro h1 { font-size: clamp(38px,5vw,62px); line-height: 1.12; margin: 12px 0 16px; }
+.forms-intro > p:last-child { color: #606970; font-size: 18px; }
+.form-language-grid { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.form-language-card { background: #fff; border: 1px solid #d9dcdf; padding: 34px; display: flex; flex-direction: column; align-items: flex-start; min-height: 260px; }
+.form-language-card h2 { font-size: 27px; margin: 14px 0 8px; }
+.form-language-card p { color: #626970; font-size: 16px; flex: 1; }
+.form-language-label { color: #757d84; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+.form-language-card .button { margin-top: 16px; }
+.arabic-card { align-items: flex-end; text-align: right; }
+.arabic-card .form-language-label { letter-spacing: 0; }
+.arabic-card h2 { font-family: Tahoma, Arial, sans-serif; }
+.arabic-card p { font-family: Tahoma, Arial, sans-serif; line-height: 1.9; }
+.arabic-card .button { font-family: Tahoma, Arial, sans-serif; }
+.form-help,.form-security-note { max-width: 1020px; margin: 24px auto 0; color: #5f676e; font-size: 14px; text-align: center; }
+.form-help a { font-weight: 700; }
+.form-security-note { font-size: 12px; color: #7b8288; }
+@media (max-width: 1050px) {
+ .pricing { grid-template-columns: 1fr; gap: 28px; }
+ .referral { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 800px) {
+ .brand img { width: 78px; height: 50px; }
+ .price-cards { grid-template-columns: 1fr 1fr; }
+ .referral-steps { grid-template-columns: 1fr; gap: 12px; }
+ .referral-steps article { padding: 14px 0; }
+ .form-language-grid { grid-template-columns: 1fr; }
+ .forms-page { padding-top: 58px; padding-bottom: 65px; }
+}
+@media (max-width: 520px) {
+ .brand img { width: 70px; height: 46px; }
+ .price-cards { grid-template-columns: 1fr; }
+ .form-language-card { padding: 25px; }
+}
+/* Make the founder portrait slightly larger than the previous compact version. */
+#about.about { grid-template-columns: 142px minmax(0,1fr) !important; gap: 34px !important; }
+#about .about-profile { width: 142px !important; max-width: 142px !important; min-width: 142px !important; }
+#about .about-profile img { width: 106px !important; height: 106px !important; max-width: 106px !important; min-width: 106px !important; }
+#about .about-profile span { font-size: 10px !important; }
+@media (max-width: 800px) {
+ #about.about { grid-template-columns: 1fr !important; gap: 20px !important; }
+ #about .about-profile { width: 132px !important; max-width: 132px !important; min-width: 132px !important; }
+ #about .about-profile img { width: 106px !important; height: 106px !important; max-width: 106px !important; min-width: 106px !important; }
+}
+
+
+/* ===== Refined responsive presentation ===== */
+/* Keep the £80 callout below the logo rather than over it. */
+.hero-art {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: min(100%, 570px);
+  margin: 10px auto 15px;
+}
+.hero-art .logo-frame {
+  width: 100%;
+  transform: none;
+  padding: 14px;
+  border-radius: 3px;
+}
+.hero-art .price-float {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: 1;
+  align-self: flex-end;
+  min-width: 205px;
+  margin: -8px 0 0 auto;
+  border-radius: 3px;
+  padding: 15px 23px;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(0,0,0,.16);
+}
+
+/* Platform names are represented by the local SVG brand marks. */
+.platform-strip {
+  display: block;
+  padding: 24px clamp(16px,4vw,55px) 27px;
+  text-align: center;
+}
+.platform-strip > span {
+  display: block;
+  width: auto;
+  margin: 0 0 20px;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-align: center;
+}
+.platform-logo-set {
+  width: min(1120px,100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px,3vw,42px);
+  flex-wrap: wrap;
+}
+.platform-logo-set img {
+  display: block;
+  width: auto;
+  height: 34px;
+  max-width: 145px;
+  object-fit: contain;
+  flex: 0 1 auto;
+  opacity: .94;
+}
+.platform-logo-set img[alt="Taxi drivers"] { height: 41px; max-width: 66px; }
+
+/* Referral programme: move it near the top and visually distinguish it. */
+.referral {
+  position: relative;
+  overflow: hidden;
+  padding: 68px clamp(20px,8vw,120px);
+  display: grid;
+  grid-template-columns: minmax(260px,.82fr) minmax(0,1.18fr);
+  gap: clamp(28px,5vw,64px);
+  align-items: center;
+  color: #f7f8f9;
+  background: radial-gradient(ellipse at 12% 10%, rgba(194,201,207,.19), transparent 40%),
+              linear-gradient(120deg,#282d32 0%,#424950 100%);
+}
+.referral::after {
+  content: "£5";
+  position: absolute;
+  right: 2%;
+  top: -82px;
+  color: rgba(255,255,255,.045);
+  font: 800 300px/1 Manrope,sans-serif;
+  pointer-events: none;
+}
+.referral-copy,.referral-steps { position: relative; z-index: 1; }
+.referral .eyebrow { color: #c6cbd0; }
+.referral h2 {
+  color: #fff;
+  font: 800 clamp(34px,4.1vw,52px)/1.1 Manrope,sans-serif;
+  letter-spacing: -.045em;
+  margin: 12px 0 16px;
+}
+.referral-copy > p:last-of-type {
+  max-width: 490px;
+  color: #d4d8dc;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.referral-reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 13px;
+  padding: 13px 19px 13px 15px;
+  background: linear-gradient(135deg,#eef0f2,#cbd0d4);
+  color: #2c3136;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 5px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+.referral-reward strong {
+  font: 800 37px/1 Manrope,sans-serif;
+  letter-spacing: -.06em;
+}
+.referral-reward span {
+  font: 700 10px/1.45 Manrope,sans-serif;
+  letter-spacing: .11em;
+}
+.referral-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 13px;
+}
+.referral-steps article {
+  min-width: 0;
+  height: 100%;
+  padding: 21px 17px 19px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 5px;
+  background: rgba(255,255,255,.075);
+  backdrop-filter: blur(5px);
+}
+.referral-steps span { color: #c8cdd2; font: 700 12px Manrope,sans-serif; }
+.referral-steps h3 { color: #fff; font-size: 17px; line-height: 1.3; margin: 12px 0 8px; }
+.referral-steps p { color: #d1d5d9; font-size: 13px; line-height: 1.6; margin: 0; }
+
+/* Give the founder photograph real presence in the About section. */
+#about.about {
+  grid-template-columns: minmax(280px,340px) minmax(0,1fr) !important;
+  gap: clamp(32px,6vw,76px) !important;
+  align-items: center !important;
+}
+#about .about-profile {
+  width: 100% !important;
+  max-width: 340px !important;
+  min-width: 0 !important;
+  justify-self: start !important;
+  gap: 12px !important;
+}
+#about .about-profile img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 320px !important;
+  min-width: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 20px !important;
+  border: 4px solid #fff !important;
+  box-shadow: 0 16px 42px rgba(35,40,45,.2) !important;
+}
+#about .about-profile span {
+  font-size: 11px !important;
+  letter-spacing: .12em !important;
+}
+
+@media (max-width: 1050px) {
+  .referral { grid-template-columns: 1fr; gap: 26px; }
+  .referral-copy > p:last-of-type { max-width: 720px; }
+}
+@media (max-width: 800px) {
+  .hero-art { width: min(100%,520px); }
+  .hero-art .price-float {
+    align-self: center;
+    width: min(100%,245px);
+    min-width: 0;
+    margin: 14px auto 0;
+    text-align: center;
+    padding: 14px 18px;
+  }
+  .platform-logo-set { gap: 22px 26px; }
+  .platform-logo-set img { height: 31px; max-width: 125px; }
+  .platform-logo-set img[alt="Taxi drivers"] { height: 38px; }
+  .referral { padding: 54px 22px; }
+  .referral-steps { grid-template-columns: 1fr; gap: 10px; }
+  .referral-steps article { padding: 16px 18px; }
+  #about.about { grid-template-columns: 1fr !important; gap: 26px !important; }
+  #about .about-profile {
+    width: min(78vw,310px) !important;
+    max-width: 310px !important;
+    margin: 0 auto !important;
+    justify-self: center !important;
+  }
+  #about .about-profile img {
+    width: 100% !important;
+    max-width: 310px !important;
+    height: auto !important;
+    min-width: 0 !important;
+    border-radius: 20px !important;
+  }
+}
+@media (max-width: 520px) {
+  .hero-art .logo-frame { padding: 9px; }
+  .hero-art .price-float { margin-top: 13px; }
+  .platform-strip { padding: 22px 15px 24px; }
+  .platform-strip > span { font-size: 10px; margin-bottom: 17px; }
+  .platform-logo-set { gap: 18px 20px; }
+  .platform-logo-set img { height: 27px; max-width: 105px; }
+  .platform-logo-set img[alt="Taxi drivers"] { height: 33px; max-width: 54px; }
+  .referral { padding: 48px 20px; }
+  .referral h2 { font-size: 35px; }
+  .referral-copy > p:last-of-type { font-size: 15px; }
+  .referral-steps h3 { font-size: 17px; }
+  #about .about-profile { width: min(80vw,300px) !important; max-width: 300px !important; }
+  #about .about-profile img { max-width: 300px !important; }
+}
+
+/* Pricing cards use the full section width for comfortable reading. */
+.pricing {
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 30px !important;
+  align-items: start !important;
+}
+.pricing > div:first-child { max-width: 760px; }
+.price-cards {
+  width: 100%;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 18px !important;
+}
+.price-card { min-width: 0; padding: 26px 24px; }
+.price-card ul { line-height: 1.8; }
+@media (max-width: 800px) {
+  .price-cards { grid-template-columns: 1fr !important; }
+}
+
+
+/* Final fixes: no white logo card, softly feathered hero artwork, and reliable inline platform marks. */
+.hero-art { overflow: visible; }
+.hero-art .logo-frame {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 49%, #000 74%, rgba(0,0,0,.92) 84%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 49%, #000 74%, rgba(0,0,0,.92) 84%, transparent 100%);
+}
+.hero-art .logo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: normal;
+}
+.platform-logo-set {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(18px, 2.8vw, 38px);
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+.platform-logo-set .platform-logo {
+  display: block;
+  width: auto;
+  height: 36px;
+  max-width: 155px;
+  flex: 0 1 auto;
+  overflow: visible;
+}
+.platform-logo-set .taxi-logo { width: 74px; height: 38px; }
+.platform-logo-set .uber-logo { width: 72px; }
+.platform-logo-set .bolt-logo { width: 94px; }
+.platform-logo-set .deliveroo-logo { width: 122px; }
+.platform-logo-set .just-eat-logo { width: 104px; }
+.platform-logo-set .amazon-flex-logo { width: 145px; }
+.platform-logo-set .stuart-logo { width: 86px; }
+@media (max-width: 800px) {
+  .platform-logo-set { gap: 20px 24px; }
+  .platform-logo-set .platform-logo { height: 32px; }
+  .platform-logo-set .taxi-logo { width: 64px; height: 34px; }
+  .platform-logo-set .uber-logo { width: 62px; }
+  .platform-logo-set .bolt-logo { width: 82px; }
+  .platform-logo-set .deliveroo-logo { width: 108px; }
+  .platform-logo-set .just-eat-logo { width: 94px; }
+  .platform-logo-set .amazon-flex-logo { width: 126px; }
+  .platform-logo-set .stuart-logo { width: 76px; }
+}
+@media (max-width: 520px) {
+  .hero-art .logo-frame {
+    -webkit-mask-image: radial-gradient(ellipse 94% 92% at 50% 49%, #000 80%, rgba(0,0,0,.9) 90%, transparent 100%);
+    mask-image: radial-gradient(ellipse 94% 92% at 50% 49%, #000 80%, rgba(0,0,0,.9) 90%, transparent 100%);
+  }
+  .platform-logo-set { gap: 17px 19px; }
+}
+
+
+/* ===== December 2026 visual refinement: compact platform marks, blended logo, stronger referral offer ===== */
+
+/* The hero logo artwork now has a feathered transparent edge, so no card or frame is needed. */
+.hero-art .logo-frame {
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  overflow: visible !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.hero-art .logo-frame img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  object-fit: contain !important;
+}
+
+/* Small, consistent platform marks. A four-column grid on phones prevents oversized logos. */
+.platform-strip {
+  display: block !important;
+  padding: 22px clamp(14px, 3vw, 38px) 25px !important;
+  text-align: center !important;
+}
+.platform-strip > span {
+  display: block !important;
+  width: auto !important;
+  margin: 0 0 15px !important;
+  text-align: center !important;
+  font-size: 10px !important;
+  letter-spacing: .18em !important;
+}
+.platform-logo-set {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: 10px 16px !important;
+  width: min(960px, 100%) !important;
+  margin: 0 auto !important;
+}
+.platform-logo-set svg.platform-logo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 116px !important;
+  min-width: 0 !important;
+  height: 29px !important;
+  max-height: 29px !important;
+  flex: none !important;
+  overflow: visible !important;
+}
+@media (max-width: 800px) {
+  .platform-logo-set {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: min(440px, 100%) !important;
+    gap: 12px 8px !important;
+  }
+  .platform-logo-set svg.platform-logo {
+    width: 100% !important;
+    max-width: 88px !important;
+    height: 25px !important;
+    max-height: 25px !important;
+  }
+}
+@media (max-width: 420px) {
+  .platform-strip { padding: 19px 12px 21px !important; }
+  .platform-strip > span { font-size: 9px !important; margin-bottom: 13px !important; }
+  .platform-logo-set { gap: 10px 6px !important; }
+  .platform-logo-set svg.platform-logo {
+    max-width: 78px !important;
+    height: 23px !important;
+    max-height: 23px !important;
+  }
+}
+
+/* Make the referral reward the visual focal point, not a small badge. */
+.referral {
+  padding: clamp(48px, 6vw, 78px) clamp(20px, 8vw, 120px) !important;
+  background:
+    radial-gradient(ellipse at 13% 20%, rgba(215, 190, 128, .22), transparent 38%),
+    radial-gradient(ellipse at 90% 80%, rgba(190, 199, 207, .16), transparent 42%),
+    linear-gradient(122deg, #22282e 0%, #3d454d 58%, #293139 100%) !important;
+  gap: clamp(28px, 4vw, 58px) !important;
+}
+.referral-copy { max-width: 570px; }
+.referral h2 {
+  max-width: 560px;
+  font-size: clamp(36px, 4.3vw, 56px) !important;
+  margin-bottom: 14px !important;
+}
+.referral-copy > p:last-of-type {
+  max-width: 510px !important;
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+}
+.referral-reward {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: clamp(14px, 2vw, 24px) !important;
+  width: min(100%, 440px) !important;
+  min-height: 148px !important;
+  margin-top: 26px !important;
+  padding: 20px 25px !important;
+  color: #252b31 !important;
+  background: linear-gradient(135deg, #fffdf7 0%, #e8e1d1 56%, #cbd1d5 100%) !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 18px 42px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+.referral-reward > strong {
+  display: block !important;
+  flex: 0 0 auto !important;
+  font: 800 clamp(66px, 7vw, 90px)/.95 Manrope, sans-serif !important;
+  letter-spacing: -.075em !important;
+  color: #30363c !important;
+}
+.referral-reward-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.referral-reward-copy .reward-kicker {
+  display: block;
+  color: #777365;
+  font: 800 10px/1.3 Manrope, sans-serif;
+  letter-spacing: .17em;
+}
+.referral-reward-copy b {
+  display: block;
+  color: #30363c;
+  font: 800 clamp(13px, 1.2vw, 16px)/1.35 Manrope, sans-serif;
+  letter-spacing: .045em;
+}
+.referral-reward-copy small {
+  display: block;
+  color: #5d656c;
+  font: 500 13px/1.45 "DM Sans", sans-serif;
+}
+.referral-steps {
+  gap: 13px !important;
+}
+.referral-steps article {
+  padding: 23px 18px 21px !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.045)) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+.referral-steps span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  color: #252b31 !important;
+  background: #d9c9a1;
+  font: 800 11px Manrope, sans-serif !important;
+}
+.referral-steps h3 {
+  font-size: 17px !important;
+  margin-top: 16px !important;
+}
+.referral-steps p {
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+@media (max-width: 1050px) {
+  .referral { grid-template-columns: 1fr !important; }
+  .referral-copy { max-width: 760px; }
+  .referral-reward { width: min(100%, 480px) !important; }
+  .referral-steps { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+}
+@media (max-width: 800px) {
+  .referral { padding: 48px 22px !important; }
+  .referral-steps { grid-template-columns: 1fr !important; }
+  .referral-reward { width: min(100%, 480px) !important; min-height: 126px !important; }
+}
+@media (max-width: 420px) {
+  .referral { padding: 42px 17px !important; }
+  .referral-reward { gap: 14px !important; padding: 17px 17px !important; min-height: 116px !important; }
+  .referral-reward > strong { font-size: 64px !important; }
+  .referral-reward-copy b { font-size: 13px !important; }
+  .referral-reward-copy small { font-size: 12px !important; }
+}
+
+/* ===== Latest client-requested layout refinements ===== */
+/* Wide LM Accounts banner in the hero, with the advertised £80 price below it. */
+.hero-art {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: 720px !important;
+  margin: 8px auto 12px !important;
+  overflow: visible !important;
+}
+.hero-art .hero-banner {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 3 / 1 !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.hero-art .price-float {
+  position: relative !important;
+  inset: auto !important;
+  align-self: flex-end !important;
+  width: auto !important;
+  min-width: 190px !important;
+  margin: 14px 0 0 auto !important;
+  padding: 13px 22px !important;
+  text-align: left !important;
+  border-radius: 3px !important;
+  box-shadow: 0 10px 24px rgba(0,0,0,.15) !important;
+}
+.hero-art .price-float strong { font-size: 38px !important; line-height: 1.15 !important; }
+
+/* Eight-column partner strip: taxi, six named platforms, and an open-ended marker. */
+.platform-logo-set {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: 9px 14px !important;
+  width: min(1120px, 100%) !important;
+  margin: 0 auto !important;
+}
+.platform-logo-set svg.platform-logo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 118px !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  max-height: 28px !important;
+  flex: none !important;
+  overflow: visible !important;
+}
+.platform-mark.taxi-mark {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.platform-logo-set .taxi-mark .taxi-logo {
+  width: 76px !important;
+  max-width: 76px !important;
+  height: 29px !important;
+  max-height: 29px !important;
+}
+.platform-mark.taxi-mark small {
+  display: block !important;
+  color: #596168 !important;
+  font: 600 9px/1.2 'DM Sans', sans-serif !important;
+  letter-spacing: .08em !important;
+  margin-top: -1px !important;
+}
+.platform-logo-set .platform-more {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 6px 5px !important;
+  color: #535b62 !important;
+  font: 700 12px/1.2 'DM Sans', sans-serif !important;
+  letter-spacing: .02em !important;
+  white-space: nowrap !important;
+}
+
+/* The MTD £120 annual equivalent remains secondary to the £30 quarterly price. */
+.price-card .annual-total {
+  margin: 5px 0 3px !important;
+  color: #606970 !important;
+  font: 600 12px/1.45 'DM Sans', sans-serif !important;
+  letter-spacing: .01em !important;
+}
+
+@media (max-width: 800px) {
+  .hero-art { width: 100% !important; max-width: 620px !important; margin: 6px auto 8px !important; }
+  .hero-art .price-float { align-self: flex-end !important; margin: 12px 0 0 auto !important; width: auto !important; min-width: 175px !important; text-align: left !important; }
+  .platform-logo-set { grid-template-columns: repeat(4, minmax(0,1fr)) !important; width: min(480px,100%) !important; gap: 12px 8px !important; }
+  .platform-logo-set svg.platform-logo { max-width: 92px !important; height: 26px !important; max-height: 26px !important; }
+  .platform-logo-set .taxi-mark .taxi-logo { width: 68px !important; max-width: 68px !important; height: 26px !important; }
+  .platform-logo-set .platform-more { font-size: 11px !important; }
+}
+@media (max-width: 420px) {
+  .hero-art .price-float { min-width: 160px !important; padding: 11px 17px !important; }
+  .hero-art .price-float strong { font-size: 34px !important; }
+  .platform-strip { padding: 19px 12px 22px !important; }
+  .platform-logo-set { gap: 10px 5px !important; }
+  .platform-logo-set svg.platform-logo { max-width: 76px !important; height: 23px !important; max-height: 23px !important; }
+  .platform-logo-set .taxi-mark .taxi-logo { width: 58px !important; max-width: 58px !important; height: 23px !important; }
+  .platform-mark.taxi-mark small { font-size: 8px !important; }
+  .platform-logo-set .platform-more { font-size: 10px !important; }
+}
+
+
+/* ===== Dec 17 final usability polish ===== */
+/* The hero banner is embedded directly in index.html, so it no longer depends on an external asset path. */
+.hero-art .hero-banner {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 3 / 1 !important;
+  object-fit: contain !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+/* A polished open-ended note after the platform names, not another pretend brand logo. */
+.platform-logo-set { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
+.platform-logo-set .platform-more {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  color: #34383d !important;
+  font: 800 10px/1.25 Manrope, sans-serif !important;
+  letter-spacing: .13em !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+.platform-logo-set .platform-more b { font-size: 11px !important; }
+.platform-logo-set .platform-more small {
+  display: block !important;
+  color: #808890 !important;
+  font: 600 8px/1.3 "DM Sans", sans-serif !important;
+  letter-spacing: .1em !important;
+}
+/* Referral cards keep the current dark glass styling, but are larger and easier to scan. */
+.referral-steps { gap: 17px !important; align-items: stretch !important; }
+.referral-steps article {
+  min-height: 218px !important;
+  padding: 29px 24px 26px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+}
+.referral-steps span { width: 34px !important; height: 34px !important; font-size: 12px !important; }
+.referral-steps h3 { font-size: 21px !important; margin: 18px 0 11px !important; }
+.referral-steps p { font-size: 15px !important; line-height: 1.7 !important; }
+/* Social buttons use the same restrained charcoal/silver visual language. */
+.social-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 2px !important;
+}
+.social-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  min-height: 43px !important;
+  padding: 9px 13px !important;
+  color: #fff !important;
+  background: rgba(255,255,255,.09) !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: 4px !important;
+  text-decoration: none !important;
+  font: 700 12px/1.2 Manrope, sans-serif !important;
+  transition: background .2s ease, transform .2s ease !important;
+}
+.social-button:hover { background: rgba(255,255,255,.17) !important; transform: translateY(-2px); }
+.social-button svg { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; }
+.social-button b { color: #d9c9a1 !important; font-size: 13px !important; }
+@media (max-width: 800px) {
+  .platform-logo-set { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .platform-logo-set .platform-more { min-height: 28px !important; }
+  .referral-steps article { min-height: 154px !important; padding: 23px 22px 24px !important; }
+  .referral-steps h3 { font-size: 20px !important; }
+  .referral-steps p { font-size: 15px !important; }
+  .social-links { width: 100% !important; }
+  .social-button { flex: 1 1 135px !important; }
+}
+
+
+/* ===== Live UK tax deadline dashboard ===== */
+.services-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, .92fr);
+  align-items: start;
+  gap: clamp(34px, 5vw, 78px);
+  margin-bottom: 42px;
+}
+.services-top-grid .section-heading {
+  max-width: 620px;
+  margin: 0;
+  padding-top: 10px;
+}
+.tax-deadline-board {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 590px;
+  justify-self: end;
+  padding: 23px 25px 19px;
+  color: #f7f7f6;
+  background: linear-gradient(145deg, #252a30 0%, #343a40 70%, #3c3032 100%);
+  border: 1px solid rgba(255,255,255,.13);
+  border-top: 4px solid #e24b4b;
+  border-radius: 7px;
+  box-shadow: 0 18px 45px rgba(29,33,37,.16);
+}
+.tax-deadline-board::after {
+  content: "£";
+  position: absolute;
+  z-index: -1;
+  right: 13px;
+  top: -46px;
+  color: rgba(255,255,255,.035);
+  font: 800 210px/1 Manrope, sans-serif;
+  pointer-events: none;
+}
+.deadline-board-top,
+.deadline-clock-row,
+.deadline-section-title,
+.deadline-row,
+.mtd-deadline-row,
+.deadline-board-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.deadline-board-top { margin-bottom: 15px; }
+.deadline-kicker {
+  margin: 0 0 5px;
+  color: #f0b4b4;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.deadline-board-top h3 {
+  margin: 0;
+  color: #fff;
+  font: 800 24px/1.15 Manrope, sans-serif;
+  letter-spacing: -.04em;
+}
+.deadline-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  color: #ffe5e5;
+  background: rgba(226,75,75,.15);
+  border: 1px solid rgba(226,75,75,.5);
+  border-radius: 20px;
+  font: 700 9px/1 "DM Sans", sans-serif;
+  letter-spacing: .14em;
+}
+.deadline-live-pill i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: #ff6969;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255,105,105,.12);
+}
+.deadline-clock-row {
+  align-items: stretch;
+  margin-bottom: 15px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,.065);
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 4px;
+}
+.deadline-today,
+.deadline-clock { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.deadline-today span,
+.deadline-clock span,
+.deadline-section-title span {
+  color: #c0c5ca;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+.deadline-today strong { color: #fff; font: 700 14px/1.3 Manrope, sans-serif; }
+.deadline-clock { text-align: right; }
+.deadline-clock strong {
+  color: #ff7777;
+  font: 800 21px/1.2 "DM Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .035em;
+}
+.sa-deadline-block { padding: 0 0 13px; border-bottom: 1px solid rgba(255,255,255,.15); }
+.deadline-section-title { margin-bottom: 3px; }
+.deadline-section-title strong { color: #fff; font: 800 13px/1.2 Manrope, sans-serif; }
+.deadline-period { margin: 0 0 8px; color: #b7bec4; font-size: 10px; }
+.deadline-row {
+  min-height: 37px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255,255,255,.075);
+}
+.deadline-row div { display: flex; flex-direction: column; gap: 1px; }
+.deadline-row b { color: #f7f7f6; font-size: 11px; }
+.deadline-row small { color: #aeb6bd; font-size: 10px; }
+.deadline-row strong { color: #f3c46c; font: 700 10px/1.2 "DM Sans", sans-serif; text-align: right; }
+.deadline-row strong.is-past { color: #f29b9b; }
+.mtd-deadline-block { padding-top: 13px; }
+.mtd-title { margin-bottom: 8px; }
+.mtd-title strong { color: #ffd1d1; }
+.mtd-deadline-row {
+  min-height: 30px;
+  padding: 5px 8px;
+  background: rgba(255,255,255,.055);
+  border-bottom: 1px solid rgba(255,255,255,.055);
+  border-radius: 2px;
+}
+.mtd-deadline-row + .mtd-deadline-row { margin-top: 4px; }
+.mtd-quarter { width: 28px; color: #f4d89c; font: 800 10px/1 Manrope, sans-serif; }
+.mtd-due-date { flex: 1; color: #f0f1f2; font-size: 10px; }
+.mtd-deadline-row strong { min-width: 100px; color: #f3c46c; font: 700 10px/1.2 "DM Sans", sans-serif; text-align: right; }
+.mtd-deadline-row strong.is-past { color: #ee9b9b; }
+.deadline-footnote { margin: 8px 0 0; color: #aeb6bd; font-size: 9px; line-height: 1.45; }
+.deadline-board-links { justify-content: flex-start; flex-wrap: wrap; gap: 9px 16px; margin-top: 12px; }
+.deadline-board-links a { color: #f1c5c5; font-size: 9px; text-decoration: none; border-bottom: 1px solid rgba(241,197,197,.35); }
+.deadline-board-links a:hover { color: #fff; }
+.service-grid { margin-top: 0; }
+@media (max-width: 1050px) {
+  .services-top-grid { grid-template-columns: minmax(0,1fr) minmax(360px,.95fr); gap: 28px; }
+  .tax-deadline-board { padding: 20px 20px 17px; }
+}
+@media (max-width: 800px) {
+  .services-top-grid { grid-template-columns: 1fr; gap: 28px; margin-bottom: 30px; }
+  .services-top-grid .section-heading { max-width: 650px; }
+  .tax-deadline-board { max-width: none; justify-self: stretch; }
+}
+@media (max-width: 480px) {
+  .tax-deadline-board { padding: 18px 15px 15px; }
+  .deadline-board-top h3 { font-size: 22px; }
+  .deadline-today strong { font-size: 12px; }
+  .deadline-clock strong { font-size: 19px; }
+  .mtd-deadline-row strong { min-width: 88px; font-size: 9px; }
+  .deadline-board-links { gap: 8px 12px; }
+}
+
+.mtd-deadline-row.is-next { background: rgba(226,75,75,.13); border-left: 2px solid #e24b4b; padding-left: 7px; }
+.mtd-quarter { width: auto; min-width: 116px; }
+.deadline-clock-note { margin: 5px 0 0; color: #8f989f; font-size: 8px; line-height: 1.35; }
+@media (max-width: 480px) { .mtd-quarter { min-width: 104px; font-size: 9px; } }
+
+/* ===== Dashboard contrast and readability repair ===== */
+.tax-deadline-board {
+  color: #30343a !important;
+  background: linear-gradient(145deg, #f5f6f7 0%, #e9ecef 100%) !important;
+  border: 1px solid #d7dce0 !important;
+  border-top: 5px solid #c93f4b !important;
+  box-shadow: 0 16px 38px rgba(32,39,45,.10) !important;
+}
+.tax-deadline-board::after { color: rgba(47,54,60,.045) !important; }
+.deadline-kicker { color: #a83340 !important; font-size: 11px !important; }
+.deadline-board-top h3 { color: #262b30 !important; font-size: 28px !important; }
+.deadline-live-pill {
+  color: #9d2631 !important;
+  background: #fff0f0 !important;
+  border-color: #e8b7bc !important;
+  font-size: 10px !important;
+}
+.deadline-live-pill i { background: #d33d49 !important; box-shadow: 0 0 0 4px rgba(211,61,73,.12) !important; }
+.deadline-clock-row { background: #fff !important; border: 1px solid #d9dee2 !important; }
+.deadline-today span, .deadline-clock span, .deadline-section-title span {
+  color: #626b73 !important; font-size: 10px !important;
+}
+.deadline-today strong { color: #252a2f !important; font-size: 16px !important; }
+.deadline-clock strong { color: #bd303d !important; font-size: 25px !important; }
+.sa-deadline-block { border-bottom-color: #cdd3d8 !important; }
+.deadline-section-title strong { color: #252a2f !important; font-size: 15px !important; }
+.deadline-period { color: #68717a !important; font-size: 12px !important; }
+.deadline-row { min-height: 44px !important; border-top-color: #d9dee2 !important; }
+.deadline-row b { color: #252a2f !important; font-size: 13px !important; }
+.deadline-row small { color: #66717a !important; font-size: 12px !important; }
+.deadline-row strong { color: #986313 !important; font-size: 12px !important; }
+.deadline-row strong.is-past { color: #b52e3a !important; }
+.deadline-row strong.is-today { color: #b52e3a !important; }
+.mtd-deadline-row {
+  min-height: 39px !important;
+  background: #fff !important;
+  border: 1px solid #dce1e5 !important;
+  border-radius: 4px !important;
+}
+.mtd-quarter { min-width: 108px !important; color: #8b5d12 !important; font-size: 12px !important; }
+.mtd-due-date { color: #303840 !important; font-size: 12px !important; }
+.mtd-deadline-row strong { min-width: 110px !important; color: #986313 !important; font-size: 12px !important; }
+.mtd-deadline-row strong.is-past { color: #b52e3a !important; }
+.mtd-deadline-row.is-next { background: #fff1f1 !important; border-color: #e4aeb4 !important; border-left: 4px solid #c93f4b !important; }
+.deadline-footnote { color: #65707a !important; font-size: 11px !important; line-height: 1.55 !important; }
+.deadline-clock-note { color: #69737b !important; font-size: 10px !important; }
+.deadline-board-links a { color: #a42e39 !important; font-size: 11px !important; border-bottom-color: rgba(164,46,57,.35) !important; }
+.deadline-board-links a:hover { color: #6d1d25 !important; }
+
+/* Icon-only social links, with an explicit Follow us on label. */
+.social-follow { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 9px !important; margin-top: 5px !important; }
+.social-follow-label { color: rgba(255,255,255,.78) !important; font: 700 10px/1.2 Manrope, sans-serif !important; letter-spacing: .18em !important; }
+.social-links { display: flex !important; align-items: center !important; gap: 12px !important; width: auto !important; }
+.social-button {
+  width: 52px !important; height: 52px !important; min-height: 52px !important;
+  flex: 0 0 52px !important; padding: 0 !important; gap: 0 !important;
+  border: 0 !important; border-radius: 50% !important; color: #fff !important;
+  box-shadow: 0 5px 14px rgba(0,0,0,.18) !important;
+}
+.social-button svg { display: block !important; width: 27px !important; height: 27px !important; flex: 0 0 27px !important; }
+.social-button span, .social-button b { display: none !important; }
+.facebook-social { background: #1877f2 !important; }
+.instagram-social { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%) !important; }
+.social-button:hover { transform: translateY(-3px) scale(1.04) !important; filter: brightness(1.08) !important; }
+@media (max-width: 480px) {
+  .deadline-board-top h3 { font-size: 24px !important; }
+  .deadline-today strong { font-size: 14px !important; }
+  .deadline-clock strong { font-size: 22px !important; }
+  .deadline-row b { font-size: 12px !important; }
+  .deadline-row small { font-size: 11px !important; }
+  .deadline-row strong, .mtd-deadline-row strong { font-size: 11px !important; min-width: 84px !important; }
+  .mtd-quarter { min-width: 72px !important; font-size: 10px !important; }
+  .mtd-due-date { font-size: 11px !important; }
+  .deadline-footnote { font-size: 10px !important; }
+  .deadline-board-links a { font-size: 10px !important; }
+}
+
+
+/* ===== Simple paired tax deadline panels ===== */
+.services-top-grid {
+  display: grid !important;
+  grid-template-columns: minmax(280px, .72fr) minmax(0, 1.58fr) !important;
+  align-items: start !important;
+  gap: clamp(26px, 3vw, 52px) !important;
+  margin-bottom: 42px !important;
+}
+.services-top-grid .section-heading {
+  max-width: 500px !important;
+  margin: 0 !important;
+  padding-top: 10px !important;
+}
+.tax-deadline-board {
+  width: 100% !important;
+  max-width: none !important;
+  justify-self: stretch !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  color: #30363c !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.tax-deadline-board::after { content: none !important; }
+.deadline-board-top {
+  margin: 0 0 12px !important;
+  align-items: center !important;
+}
+.deadline-kicker {
+  margin: 0 0 4px !important;
+  color: #a83240 !important;
+  font-size: 10px !important;
+  letter-spacing: .16em !important;
+}
+.deadline-board-top h3 {
+  margin: 0 !important;
+  color: #292e33 !important;
+  font-size: clamp(22px, 1.55vw, 28px) !important;
+  line-height: 1.15 !important;
+}
+.deadline-live-pill {
+  color: #9e2934 !important;
+  background: #fff0f1 !important;
+  border: 1px solid #e7b5ba !important;
+  font-size: 10px !important;
+}
+.deadline-live-pill i { background: #cf3c49 !important; }
+.deadline-clock-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: center !important;
+  gap: 16px !important;
+  width: 100% !important;
+  min-height: 76px !important;
+  margin: 0 0 13px !important;
+  padding: 13px 18px !important;
+  background: #f1f3f5 !important;
+  border: 1px solid #d9dee3 !important;
+  border-left: 4px solid #c93f4b !important;
+  border-radius: 7px !important;
+}
+.deadline-today, .deadline-clock { display: flex !important; flex-direction: column !important; gap: 5px !important; min-width: 0 !important; }
+.deadline-today span, .deadline-clock span {
+  color: #626c75 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .13em !important;
+}
+.deadline-today strong {
+  color: #252b31 !important;
+  font: 700 clamp(15px, 1.05vw, 18px)/1.25 Manrope, sans-serif !important;
+}
+.deadline-clock { text-align: right !important; }
+.deadline-clock strong {
+  color: #bd303d !important;
+  font: 800 clamp(23px, 1.55vw, 29px)/1.1 "DM Sans", sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: .025em !important;
+}
+.deadline-panels-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+.deadline-panel {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 17px 17px 15px !important;
+  color: #30363c !important;
+  background: #fff !important;
+  border: 1px solid #d9dee3 !important;
+  border-top: 3px solid #c93f4b !important;
+  border-radius: 7px !important;
+  box-shadow: 0 5px 16px rgba(33,39,44,.045) !important;
+}
+.sa-deadline-block { border-bottom: 0 !important; }
+.deadline-section-title {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin: 0 0 7px !important;
+}
+.deadline-section-title span {
+  color: #525d66 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .11em !important;
+  line-height: 1.4 !important;
+}
+.deadline-section-title strong {
+  flex: 0 0 auto !important;
+  color: #262d33 !important;
+  font-size: 15px !important;
+}
+.deadline-period { margin: 0 0 10px !important; color: #68727b !important; font-size: 12px !important; }
+.deadline-row {
+  min-height: 56px !important;
+  padding: 9px 0 !important;
+  border-top: 1px solid #e0e4e7 !important;
+}
+.deadline-row div { display: flex !important; flex-direction: column !important; gap: 3px !important; }
+.deadline-row b { color: #252c32 !important; font-size: 14px !important; }
+.deadline-row small { color: #68737c !important; font-size: 12px !important; }
+.deadline-row strong { color: #8b5d12 !important; font-size: 13px !important; font-weight: 800 !important; text-align: right !important; }
+.deadline-row strong.is-past { color: #b52e3a !important; }
+.mtd-deadline-block { padding-top: 17px !important; }
+.mtd-title { margin-bottom: 11px !important; }
+.mtd-deadline-list { display: grid !important; gap: 6px !important; }
+.mtd-deadline-row {
+  display: grid !important;
+  grid-template-columns: minmax(75px, .76fr) minmax(94px, 1fr) minmax(95px, auto) !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 45px !important;
+  padding: 8px 9px !important;
+  background: #f6f7f8 !important;
+  border: 1px solid #e0e4e7 !important;
+  border-radius: 5px !important;
+}
+.mtd-quarter { min-width: 0 !important; color: #855a12 !important; font-size: 12px !important; font-weight: 800 !important; }
+.mtd-due-date { min-width: 0 !important; color: #303840 !important; font-size: 12px !important; }
+.mtd-deadline-row strong { min-width: 0 !important; color: #8b5d12 !important; font-size: 12px !important; text-align: right !important; }
+.mtd-deadline-row strong.is-past { color: #b52e3a !important; }
+.mtd-deadline-row.is-next { background: #fff0f1 !important; border: 1px solid #e8b7bc !important; border-left: 4px solid #c93f4b !important; }
+.deadline-footnote { margin: 10px 0 0 !important; color: #69737b !important; font-size: 10px !important; line-height: 1.45 !important; }
+.deadline-board-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px 18px !important;
+  justify-content: flex-start !important;
+  margin-top: 11px !important;
+}
+.deadline-board-links a { color: #a42e39 !important; font-size: 11px !important; text-decoration: none !important; border-bottom: 1px solid rgba(164,46,57,.35) !important; }
+.deadline-clock-note { color: #737d85 !important; font-size: 10px !important; margin: 0 !important; }
+@media (max-width: 1100px) {
+  .services-top-grid { grid-template-columns: 1fr !important; gap: 22px !important; }
+  .services-top-grid .section-heading { max-width: 760px !important; }
+  .tax-deadline-board { max-width: none !important; }
+}
+@media (max-width: 700px) {
+  .deadline-panels-grid { grid-template-columns: 1fr !important; }
+  .deadline-panel { padding: 16px 14px 14px !important; }
+  .mtd-deadline-row { grid-template-columns: minmax(72px, .75fr) minmax(100px, 1fr) minmax(88px, auto) !important; gap: 6px !important; }
+  .mtd-quarter, .mtd-due-date { font-size: 11px !important; }
+  .mtd-deadline-row strong { font-size: 11px !important; }
+}
+@media (max-width: 480px) {
+  .deadline-clock-row { grid-template-columns: 1fr !important; gap: 10px !important; }
+  .deadline-clock { text-align: left !important; }
+  .deadline-clock strong { font-size: 24px !important; }
+  .deadline-today strong { font-size: 15px !important; }
+  .deadline-row { min-height: 52px !important; }
+  .deadline-row b { font-size: 13px !important; }
+  .deadline-row small { font-size: 11px !important; }
+  .deadline-row strong { font-size: 12px !important; }
+  .deadline-board-links { gap: 8px 12px !important; }
+}
+
+
+/* ===== Final readability refinement: keep the paired-panel layout ===== */
+.tax-deadline-board { font-size: 15px !important; }
+.deadline-board-top { margin-bottom: 15px !important; }
+.deadline-kicker { font-size: 12px !important; letter-spacing: .17em !important; }
+.deadline-board-top h3 { font-size: clamp(26px, 1.8vw, 32px) !important; }
+.deadline-live-pill { font-size: 12px !important; padding: 7px 11px !important; }
+.deadline-clock-row { min-height: 84px !important; padding: 15px 20px !important; }
+.deadline-today span, .deadline-clock span { font-size: 12px !important; }
+.deadline-today strong { font-size: clamp(17px, 1.15vw, 20px) !important; }
+.deadline-clock strong { font-size: clamp(27px, 1.8vw, 33px) !important; }
+.deadline-panel { padding: 20px 20px 18px !important; }
+.deadline-section-title span { font-size: 12px !important; }
+.deadline-section-title strong { font-size: 17px !important; }
+.deadline-period { font-size: 14px !important; line-height: 1.45 !important; }
+.deadline-row { min-height: 62px !important; padding: 11px 0 !important; }
+.deadline-row b { font-size: 16px !important; }
+.deadline-row small { font-size: 14px !important; }
+.deadline-row strong { font-size: 15px !important; }
+.mtd-deadline-row { min-height: 51px !important; padding: 10px 12px !important; gap: 10px !important; }
+.mtd-quarter { font-size: 14px !important; }
+.mtd-due-date { font-size: 14px !important; }
+.mtd-deadline-row strong { font-size: 14px !important; }
+.deadline-footnote { font-size: 12px !important; line-height: 1.55 !important; }
+.deadline-board-links { gap: 10px 20px !important; margin-top: 14px !important; }
+.deadline-board-links a { font-size: 13px !important; }
+.deadline-clock-note { font-size: 12px !important; }
+@media (max-width: 1100px) {
+  .deadline-panel { padding: 20px 18px 17px !important; }
+}
+@media (max-width: 700px) {
+  .deadline-board-top h3 { font-size: 26px !important; }
+  .deadline-section-title span { font-size: 11px !important; }
+  .deadline-section-title strong { font-size: 16px !important; }
+  .deadline-row b { font-size: 15px !important; }
+  .deadline-row small { font-size: 13px !important; }
+  .deadline-row strong { font-size: 14px !important; }
+  .mtd-deadline-row { grid-template-columns: minmax(84px, .8fr) minmax(110px, 1fr) minmax(90px, auto) !important; gap: 8px !important; }
+  .mtd-quarter, .mtd-due-date, .mtd-deadline-row strong { font-size: 13px !important; }
+  .deadline-footnote { font-size: 12px !important; }
+}
+@media (max-width: 480px) {
+  .deadline-clock-row { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .deadline-clock { text-align: right !important; }
+  .deadline-today strong { font-size: 15px !important; }
+  .deadline-clock strong { font-size: 23px !important; }
+  .deadline-panel { padding: 17px 14px 15px !important; }
+  .deadline-row { min-height: 58px !important; }
+  .deadline-row b { font-size: 14px !important; }
+  .deadline-row small { font-size: 12px !important; }
+  .deadline-row strong { font-size: 13px !important; }
+  .mtd-deadline-row { grid-template-columns: 1fr !important; gap: 4px !important; align-items: start !important; padding: 10px 11px !important; }
+  .mtd-quarter, .mtd-due-date, .mtd-deadline-row strong { font-size: 13px !important; text-align: left !important; }
+  .deadline-board-links a { font-size: 12px !important; }
+}
+
+
+/* Footer WhatsApp contact button icon */
+.contact-actions .whatsapp-button { display: inline-flex; align-items: center; justify-content: center; gap: 11px; }
+.contact-actions .whatsapp-icon { display: inline-block; width: 23px; height: 23px; flex: 0 0 23px; color: #25D366; }
+.contact-actions .whatsapp-button span { line-height: 1.2; }
+@media (max-width: 520px) { .contact-actions .whatsapp-icon { width: 22px; height: 22px; flex-basis: 22px; } }
+
+
+/* WhatsApp footer CTA: icon matches the 52px social-logo circles. */
+.contact-actions .whatsapp-button {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 13px !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  min-height: 72px !important;
+  padding: 10px 18px !important;
+  white-space: nowrap !important;
+}
+.contact-actions .whatsapp-button .whatsapp-icon {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  max-width: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  flex: 0 0 52px !important;
+  padding: 10px !important;
+  border-radius: 50% !important;
+  background: #25D366 !important;
+  color: #ffffff !important;
+  overflow: visible !important;
+}
+.contact-actions .whatsapp-button span:first-of-type {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+  font-size: 15px !important;
+}
+.contact-actions .whatsapp-button span:last-of-type {
+  font-size: 15px !important;
+  flex: 0 0 auto !important;
+}
+@media (max-width: 520px) {
+  .contact-actions .whatsapp-button { width: 100% !important; min-height: 72px !important; gap: 12px !important; padding: 9px 14px !important; }
+  .contact-actions .whatsapp-button .whatsapp-icon { width: 52px !important; height: 52px !important; min-width: 52px !important; max-width: 52px !important; flex-basis: 52px !important; }
+  .contact-actions .whatsapp-button span:first-of-type { font-size: 14px !important; }
+}
