@@ -1683,3 +1683,50 @@ html[lang="ar"] .footer-brand * { direction: ltr !important; unicode-bidi: isola
   html[lang="ar"] .mtd-quarter, html[lang="ar"] .mtd-due-date,
   html[lang="ar"] .mtd-deadline-row strong { font-size: 17px !important; }
 }
+
+
+/* Arabic deadline panels: keep Self Assessment and MTD typography exactly in step. */
+html[lang="ar"] .deadline-panels-grid .deadline-panel {
+  font-family: 'Noto Sans Arabic', Tahoma, Arial, sans-serif !important;
+}
+html[lang="ar"] .deadline-panels-grid .deadline-section-title span,
+html[lang="ar"] .deadline-panels-grid .deadline-section-title strong,
+html[lang="ar"] .deadline-panels-grid .deadline-period,
+html[lang="ar"] .deadline-panels-grid .deadline-row b,
+html[lang="ar"] .deadline-panels-grid .deadline-row small,
+html[lang="ar"] .deadline-panels-grid .deadline-row strong,
+html[lang="ar"] .deadline-panels-grid .mtd-quarter,
+html[lang="ar"] .deadline-panels-grid .mtd-due-date,
+html[lang="ar"] .deadline-panels-grid .mtd-deadline-row strong {
+  font-size: 18px !important;
+  line-height: 1.85 !important;
+}
+html[lang="ar"] .deadline-panels-grid .deadline-footnote {
+  font-size: 16px !important;
+  line-height: 1.85 !important;
+}
+/* The displayed phone number always stays in English digits and left-to-right order. */
+.whatsapp-number {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  white-space: nowrap !important;
+}
+html[dir="rtl"] .contact-actions .whatsapp-button .whatsapp-number {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+@media (max-width: 760px) {
+  html[lang="ar"] .deadline-panels-grid .deadline-section-title span,
+  html[lang="ar"] .deadline-panels-grid .deadline-section-title strong,
+  html[lang="ar"] .deadline-panels-grid .deadline-period,
+  html[lang="ar"] .deadline-panels-grid .deadline-row b,
+  html[lang="ar"] .deadline-panels-grid .deadline-row small,
+  html[lang="ar"] .deadline-panels-grid .deadline-row strong,
+  html[lang="ar"] .deadline-panels-grid .mtd-quarter,
+  html[lang="ar"] .deadline-panels-grid .mtd-due-date,
+  html[lang="ar"] .deadline-panels-grid .mtd-deadline-row strong {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+  }
+}

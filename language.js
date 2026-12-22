@@ -23,7 +23,7 @@
     'RECOMMEND LM ACCOUNTS':'رشّح LM Accounts','Good service is worth sharing.':'الخدمة الجيدة تستحق المشاركة.','Know a taxi, private hire or delivery driver who could use tax support? Recommend LM Accounts and receive a discount as a thank-you when they become a paying client.':'هل تعرف سائق سيارة أجرة أو نقل خاص أو توصيل يحتاج إلى دعم ضريبي؟ رشّح LM Accounts واحصل على خصم تقديرًا لك عندما يصبح الشخص عميلًا يدفع مقابل الخدمة.','YOUR REFERRAL REWARD':'مكافأتك عن كل ترشيح','OFF YOUR NEXT SERVICE':'خصم على خدمتك التالية','For every successful referral.':'عن كل ترشيح ناجح.','Share our details':'شارك بياناتنا','Tell a friend, colleague or fellow driver about LM Accounts.':'أخبر صديقًا أو زميلًا أو سائقًا آخر عن LM Accounts.','They become a client':'يصبح عميلًا لدينا','Ask them to mention your name when they contact us. A referral is successful once they purchase a paid service.':'اطلب منه ذكر اسمك عند التواصل معنا. ويُعد الترشيح ناجحًا عند شرائه خدمة مدفوعة.','Get £5 off':'احصل على خصم ٥ جنيهات','We apply £5 off your next LM Accounts service for each successful referral.':'نخصم ٥ جنيهات من خدمتك التالية لدى LM Accounts عن كل ترشيح ناجح.',
     'THE PROCESS':'الخطوات','Getting started is simple.':'البدء معنا سهل.','Get in touch':'تواصل معنا','Tell us what work you do and what tax support you need.':'أخبرنا بطبيعة عملك ونوع الدعم الضريبي الذي تحتاج إليه.','We explain what\'s needed':'نوضح لك المطلوب','We\'ll outline the information and records needed before starting.':'سنوضح المعلومات والسجلات المطلوبة قبل البدء.','Agree the service':'نتفق على الخدمة','We\'ll confirm the scope, price and next steps with you.':'سنؤكد لك نطاق الخدمة والسعر والخطوات التالية.',
     'YOUR LM ACCOUNTS CONTACT':'جهة التواصل في LM Accounts','ABOUT LM ACCOUNTS':'عن LM Accounts','Personal support. Clear explanations.':'دعم شخصي وشروحات واضحة.','LM Accounts focuses on practical tax-return support for self-employed taxi, private hire and delivery drivers. I aim to make the process clear, organised and straightforward, with a direct point of contact throughout.':'تركّز LM Accounts على تقديم دعم عملي للإقرارات الضريبية لسائقي سيارات الأجرة والنقل الخاص والتوصيل العاملين لحسابهم الخاص. أهدف إلى جعل الإجراءات واضحة ومنظمة ومباشرة، مع توفير جهة اتصال محددة طوال فترة الخدمة.','We will explain the service being provided and any limitations before accepting an engagement.':'سنوضح الخدمة المقدمة وأي حدود أو استثناءات متعلقة بها قبل قبول التكليف.',
-    'LET\'S TALK':'لنتحدث','Need help with your tax return?':'هل تحتاج إلى مساعدة بشأن إقرارك الضريبي؟','Send us a message and tell us briefly what you need help with. Please don\'t send your National Insurance number, UTR, passwords or tax documents through an ordinary WhatsApp message or this website.':'أرسل لنا رسالة واشرح بإيجاز نوع المساعدة التي تحتاج إليها. يُرجى عدم إرسال رقم التأمين الوطني أو الرقم الضريبي أو كلمات المرور أو المستندات الضريبية عبر رسالة واتساب عادية أو من خلال هذا الموقع.','WhatsApp: 07763 501595':'واتساب: ٠٧٧٦٣ ٥٠١٥٩٥','FOLLOW US ON':'تابعنا على','Email':'البريد الإلكتروني','or email':'أو البريد الإلكتروني','WhatsApp':'واتساب','Facebook ↗':'فيسبوك ↗','Instagram ↗':'إنستغرام ↗','Back to top ↑':'العودة إلى الأعلى ↑','Home':'الرئيسية','All rights reserved.':'جميع الحقوق محفوظة.',
+    'LET\'S TALK':'لنتحدث','Need help with your tax return?':'هل تحتاج إلى مساعدة بشأن إقرارك الضريبي؟','Send us a message and tell us briefly what you need help with. Please don\'t send your National Insurance number, UTR, passwords or tax documents through an ordinary WhatsApp message or this website.':'أرسل لنا رسالة واشرح بإيجاز نوع المساعدة التي تحتاج إليها. يُرجى عدم إرسال رقم التأمين الوطني أو الرقم الضريبي أو كلمات المرور أو المستندات الضريبية عبر رسالة واتساب عادية أو من خلال هذا الموقع.','WhatsApp:':'واتساب:','FOLLOW US ON':'تابعنا على','Email':'البريد الإلكتروني','or email':'أو البريد الإلكتروني','WhatsApp':'واتساب','Facebook ↗':'فيسبوك ↗','Instagram ↗':'إنستغرام ↗','Back to top ↑':'العودة إلى الأعلى ↑','Home':'الرئيسية','All rights reserved.':'جميع الحقوق محفوظة.',
     'LM ACCOUNTS · CLIENT DETAILS':'LM Accounts · بيانات العميل','Complete your client form.':'أكمل نموذج بيانات العميل.','Choose the language you prefer. The form will open securely through Google Forms, where you can enter and submit your information online.':'اختر اللغة التي تفضلها. سيتم فتح النموذج بأمان عبر نماذج Google، حيث يمكنك إدخال معلوماتك وإرسالها عبر الإنترنت.','ENGLISH':'الإنجليزية','Tax Return 25/26 Questionnaire Form':'استبيان الإقرار الضريبي ٢٥/٢٦','Complete the questionnaire for your 2025/26 Self Assessment tax return.':'أكمل الاستبيان الخاص بإقرارك الضريبي للسنة الضريبية ٢٠٢٥/٢٦.','Open questionnaire ↗':'افتح الاستبيان ↗','Need help completing the form?':'هل تحتاج إلى مساعدة في تعبئة النموذج؟','Message LM Accounts on WhatsApp':'راسل LM Accounts عبر واتساب','Please use the Google Form to provide the requested information. Do not send passwords, sign-in codes or online banking details.':'يرجى استخدام نموذج Google لتقديم المعلومات المطلوبة. لا ترسل كلمات المرور أو رموز تسجيل الدخول أو بيانات الخدمات المصرفية عبر الإنترنت.'
   };
 
@@ -46,7 +46,7 @@
           'MTD quarterly update deadlines':'مواعيد التحديثات الربع سنوية لنظام الضرائب الرقمي',
           'Supported driver platforms':'منصات السائقين التي نعمل معها',
           'Follow LM Accounts on social media':'تابع LM Accounts على وسائل التواصل الاجتماعي',
-          'Message LM Accounts on WhatsApp at 07763 501595':'راسل LM Accounts عبر واتساب على الرقم ٠٧٧٦٣ ٥٠١٥٩٥'
+          'Message LM Accounts on WhatsApp at 07763 501595':'راسل LM Accounts عبر واتساب على الرقم 07763 501595'
         };
         if (labels[original]) el.setAttribute('aria-label', labels[original]);
       } else el.setAttribute('aria-label', original);
@@ -57,6 +57,14 @@
     const arabic = lang === 'ar';
     document.documentElement.lang = arabic ? 'ar' : 'en-GB';
     document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+
+    // Update direct package enquiries so WhatsApp opens with a message in the visitor's selected language.
+    document.querySelectorAll('[data-wa-message-en][data-wa-message-ar]').forEach(link => {
+      const message = arabic ? link.dataset.waMessageAr : link.dataset.waMessageEn;
+      const whatsappUrl = new URL('https://wa.me/447763501595');
+      whatsappUrl.searchParams.set('text', message);
+      link.href = whatsappUrl.toString();
+    });
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = [];
