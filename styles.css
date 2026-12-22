@@ -1602,3 +1602,84 @@ html[lang="ar"] .language-toggle { font-family: 'Noto Sans Arabic', Tahoma, sans
   html[lang="ar"] .lead,
   html[lang="ar"] .forms-page p { font-size: 16px !important; }
 }
+
+
+/* Arabic readability and language-control refinement – December 2026 */
+.language-toggle { gap: 11px !important; padding: 10px 15px !important; min-height: 44px !important; font-size: 14px !important; }
+.language-toggle-label { font-size: 14px !important; }
+.language-toggle-target { gap: 8px !important; }
+.language-toggle-target b { font-size: 15px !important; letter-spacing: .01em; }
+.language-flag { display: block !important; width: 28px !important; height: 19px !important; flex: 0 0 28px !important; border-radius: 2px; overflow: hidden; }
+.language-flag[viewBox="0 0 60 40"] { width: 28px !important; height: 19px !important; }
+
+html[lang="ar"] body {
+  font-family: 'Noto Sans Arabic', Tahoma, Arial, sans-serif !important;
+  font-size: 19px !important;
+  line-height: 1.95 !important;
+}
+html[lang="ar"] p,
+html[lang="ar"] li,
+html[lang="ar"] .lead,
+html[lang="ar"] .section-heading p,
+html[lang="ar"] .hero-copy > p:not(.eyebrow),
+html[lang="ar"] .service-card p,
+html[lang="ar"] .pricing-card li,
+html[lang="ar"] .process-card p,
+html[lang="ar"] .referral p,
+html[lang="ar"] .about-copy p,
+html[lang="ar"] .contact p,
+html[lang="ar"] .forms-page p {
+  font-size: 19px !important;
+  line-height: 1.95 !important;
+}
+html[lang="ar"] .nav a { font-size: 16px !important; }
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .form-language-label { font-size: 14px !important; letter-spacing: 0 !important; line-height: 1.8 !important; }
+html[lang="ar"] .hero-copy h1 { font-size: clamp(38px, 4.3vw, 58px) !important; line-height: 1.45 !important; }
+html[lang="ar"] h2 { font-size: clamp(30px, 3vw, 40px) !important; line-height: 1.55 !important; }
+html[lang="ar"] .service-card h3,
+html[lang="ar"] .pricing-card h3,
+html[lang="ar"] .form-language-card h2,
+html[lang="ar"] .referral-steps h3,
+html[lang="ar"] .step-grid h3 { font-size: 24px !important; line-height: 1.6 !important; }
+html[lang="ar"] .pricing-card small,
+html[lang="ar"] .price-card small { font-size: 14px !important; line-height: 1.7 !important; }
+html[lang="ar"] .button,
+html[lang="ar"] .nav-cta { font-size: 17px !important; line-height: 1.6 !important; }
+html[lang="ar"] .deadline-board-top h3 { font-size: 29px !important; line-height: 1.6 !important; }
+html[lang="ar"] .deadline-today span,
+html[lang="ar"] .deadline-clock span { font-size: 14px !important; line-height: 1.8 !important; }
+html[lang="ar"] .deadline-today strong { font-size: 21px !important; line-height: 1.8 !important; }
+html[lang="ar"] .deadline-clock strong { font-size: 31px !important; }
+html[lang="ar"] .deadline-section-title span { font-size: 15px !important; line-height: 1.8 !important; }
+html[lang="ar"] .deadline-section-title strong { font-size: 20px !important; }
+html[lang="ar"] .deadline-period,
+html[lang="ar"] .deadline-row small,
+html[lang="ar"] .mtd-quarter,
+html[lang="ar"] .mtd-due-date,
+html[lang="ar"] .mtd-deadline-row strong { font-size: 18px !important; line-height: 1.85 !important; }
+html[lang="ar"] .deadline-row b { font-size: 19px !important; line-height: 1.8 !important; }
+html[lang="ar"] .deadline-count { font-size: 19px !important; }
+html[lang="ar"] .deadline-footnote,
+html[lang="ar"] .deadline-board-links a,
+html[lang="ar"] .deadline-clock-note { font-size: 16px !important; line-height: 1.9 !important; }
+html[lang="ar"] .deadline-date,
+html[lang="ar"] #deadline-today-date,
+html[lang="ar"] #deadline-sa-period { direction: rtl !important; text-align: right !important; unicode-bidi: isolate !important; }
+html[lang="ar"] #deadline-uk-time,
+html[lang="ar"] #deadline-sa-year,
+html[lang="ar"] #deadline-mtd-year { direction: ltr !important; unicode-bidi: isolate !important; }
+html[lang="ar"] .language-toggle { font-family: 'Noto Sans Arabic', Tahoma, sans-serif !important; }
+html[lang="ar"] .brand,
+html[lang="ar"] .brand *,
+html[lang="ar"] .footer-brand,
+html[lang="ar"] .footer-brand * { direction: ltr !important; unicode-bidi: isolate !important; }
+@media (max-width: 760px) {
+  html[lang="ar"] body { font-size: 18px !important; }
+  html[lang="ar"] p, html[lang="ar"] li, html[lang="ar"] .lead,
+  html[lang="ar"] .forms-page p { font-size: 18px !important; line-height: 1.9 !important; }
+  html[lang="ar"] .nav a { font-size: 16px !important; }
+  html[lang="ar"] .deadline-period, html[lang="ar"] .deadline-row small,
+  html[lang="ar"] .mtd-quarter, html[lang="ar"] .mtd-due-date,
+  html[lang="ar"] .mtd-deadline-row strong { font-size: 17px !important; }
+}
