@@ -138,7 +138,101 @@
     window.addEventListener('lmaccounts:languagechange', update);
   }
 
-  function start() { initNavigation(); initLiveTaxCalendar(); }
+
+
+  function initTaxCalculator() {
+    const incomeInput = byId('tax-calc-income');
+    const expensesInput = byId('tax-calc-expenses');
+    const regionInput = byId('tax-calc-region');
+    const calculateButton = byId('tax-calc-calculate');
+    const clearButton = byId('tax-calc-clear');
+    if (!incomeInput || !expensesInput || !regionInput) return;
+
+    const outputIds = ['tax-calc-profit','tax-calc-income-tax','tax-calc-class4','tax-calc-total','tax-calc-after-tax'];
+    const currency = new Intl.NumberFormat('en-GB', {
+      style:'currency', currency:'GBP', maximumFractionDigits:0, minimumFractionDigits:0
+    });
+    const money = amount => currency.format(Math.max(0, amount));
+    const readAmount = input => {
+      const value = Number(input.value);
+      return Number.isFinite(value) && value >= 0 ? value : 0;
+    };
+
+    function incomeTax(profit, region) {
+      // 2026/27 standard Personal Allowance, tapered by £1 for every £2 over £100,000.
+      const personalAllowance = Math.max(0, 12570 - Math.max(0, (profit - 100000) / 2));
+      const taxable = Math.max(0, profit - personalAllowance);
+      const bands = region === 'scotland'
+        ? [[3967,0.19],[12989,0.20],[14136,0.21],[31338,0.42],[50140,0.45],[Infinity,0.48]]
+        : [[37700,0.20],[74870,0.40],[Infinity,0.45]];
+      let remaining = taxable;
+      let tax = 0;
+      for (const [bandWidth, rate] of bands) {
+        if (remaining <= 0) break;
+        const inBand = Math.min(remaining, bandWidth);
+        tax += inBand * rate;
+        remaining -= inBand;
+      }
+      return tax;
+    }
+
+    function class4NationalInsurance(profit) {
+      const mainBand = Math.max(0, Math.min(profit, 50270) - 12570);
+      const upperBand = Math.max(0, profit - 50270);
+      return mainBand * 0.06 + upperBand * 0.02;
+    }
+
+    function setCurrency(id, amount) {
+      const el = byId(id);
+      if (!el) return;
+      el.textContent = money(amount);
+      el.dir = 'ltr';
+      el.lang = 'en-GB';
+    }
+
+    function update() {
+      const incomeEntered = incomeInput.value.trim() !== '';
+      const expensesEntered = expensesInput.value.trim() !== '';
+      const prompt = byId('tax-calc-prompt');
+      if (!incomeEntered || !expensesEntered) {
+        outputIds.forEach(id => { if (byId(id)) byId(id).textContent = '—'; });
+        if (prompt) prompt.hidden = false;
+        return;
+      }
+
+      const income = readAmount(incomeInput);
+      const expenses = readAmount(expensesInput);
+      const profit = Math.max(0, income - expenses);
+      const tax = incomeTax(profit, regionInput.value);
+      const class4 = class4NationalInsurance(profit);
+      const total = tax + class4;
+      const afterTax = Math.max(0, profit - total);
+
+      setCurrency('tax-calc-profit', profit);
+      setCurrency('tax-calc-income-tax', tax);
+      setCurrency('tax-calc-class4', class4);
+      setCurrency('tax-calc-total', total);
+      setCurrency('tax-calc-after-tax', afterTax);
+      if (prompt) prompt.hidden = true;
+      const mainProfit = byId('tax-calc-profit');
+      if (mainProfit) mainProfit.classList.toggle('number-green', profit > 0);
+    }
+
+    [incomeInput, expensesInput].forEach(input => input.addEventListener('input', update));
+    regionInput.addEventListener('change', update);
+    if (calculateButton) calculateButton.addEventListener('click', update);
+    if (clearButton) clearButton.addEventListener('click', () => {
+      incomeInput.value = '';
+      expensesInput.value = '';
+      regionInput.value = 'rUK';
+      update();
+      incomeInput.focus();
+    });
+    window.addEventListener('lmaccounts:languagechange', update);
+    update();
+  }
+
+  function start() { initNavigation(); initLiveTaxCalendar(); initTaxCalculator(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
   else start();
 })();

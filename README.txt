@@ -32,3 +32,10 @@ This is a static website with no backend, database, client portal or online paym
 
 
 LATEST UPDATE: Tax deadline dashboard now uses two side-by-side panels (Self Assessment left, MTD right), with date and live clock in a shared row above both panels. At narrower widths, the panels stack for readability.
+
+
+NEW PREVIEW FEATURES (22 DECEMBER 2026)
+- Larger English body typography; existing Arabic typography preserved.
+- Google review section with three customer-supplied review screenshots.
+- Interactive 2026/27 self-employed tax estimator for England, Wales, Northern Ireland and Scotland.
+- Calculator estimates Income Tax and Class 4 National Insurance only, with scope notes in the page.

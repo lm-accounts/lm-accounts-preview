@@ -1730,3 +1730,145 @@ html[dir="rtl"] .contact-actions .whatsapp-button .whatsapp-number {
     line-height: 1.8 !important;
   }
 }
+
+
+/* LM Accounts review cards and 2026/27 estimate calculator */
+/* English body copy is brought up to the same reading size as the existing Arabic treatment. */
+html[lang="en-GB"] .lead,
+html[lang="en-GB"] .section-heading > p:last-child,
+html[lang="en-GB"] .service-card p,
+html[lang="en-GB"] .price-card p,
+html[lang="en-GB"] .price-card li,
+html[lang="en-GB"] .referral-copy > p:last-child,
+html[lang="en-GB"] .referral-steps p,
+html[lang="en-GB"] .step-grid p,
+html[lang="en-GB"] .about-copy p,
+html[lang="en-GB"] .contact > div > p:not(.eyebrow),
+html[lang="en-GB"] .form-language-card p {
+  font-size: 19px !important;
+  line-height: 1.8 !important;
+}
+html[lang="en-GB"] .nav a { font-size: 16px !important; }
+html[lang="en-GB"] .service-card h3,
+html[lang="en-GB"] .step-grid h3 { font-size: 23px !important; }
+html[lang="en-GB"] .price-card ul { font-size: 18px !important; line-height: 1.75 !important; }
+html[lang="en-GB"] .price-card li { font-size: 18px !important; line-height: 1.75 !important; }
+html[lang="en-GB"] .deadline-period,
+html[lang="en-GB"] .deadline-row small,
+html[lang="en-GB"] .mtd-quarter,
+html[lang="en-GB"] .mtd-due-date,
+html[lang="en-GB"] .deadline-count,
+html[lang="en-GB"] .deadline-row b,
+html[lang="en-GB"] .deadline-row strong,
+html[lang="en-GB"] .mtd-deadline-row strong { font-size: 18px !important; }
+
+.reviews-section { background: #f7f8f8; }
+.review-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:34px; align-items:stretch; }
+.review-card { background:#fff; border:1px solid #d9dcdf; border-radius:8px; padding:24px; display:flex; flex-direction:column; min-width:0; box-shadow:0 8px 22px rgba(35,40,45,.045); }
+.review-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; }
+.review-stars { color:#f0a51b; font-size:25px; letter-spacing:2px; line-height:1; white-space:nowrap; }
+.review-source-label { color:#697078; font-size:13px; font-weight:700; }
+.review-card blockquote { margin:0 0 12px; font-size:19px; font-weight:600; line-height:1.65; color:#30353a; flex:1; }
+.review-client-type { margin:0 0 14px; color:#70777e; font-size:14px; font-weight:700; }
+.review-screenshot-frame { display:flex; align-items:center; justify-content:center; width:100%; height:148px; padding:8px; border:1px solid #e3e5e7; border-radius:5px; background:#fff; overflow:hidden; }
+.review-screenshot-frame img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+.review-screenshot-frame:focus-visible { outline:3px solid #aeb4ba; outline-offset:3px; }
+
+.tax-calculator-section { background:#fff; }
+.tax-calculator-shell { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:26px; margin-top:34px; align-items:stretch; }
+.calculator-input-panel,.calculator-results-panel { border:1px solid #d9dcdf; border-radius:9px; padding:clamp(22px,3vw,34px); background:#fff; box-shadow:0 10px 28px rgba(35,40,45,.055); }
+.calculator-input-panel { background:linear-gradient(160deg,#fbfbfb,#f0f2f3); }
+.calculator-panel-heading { display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+.calculator-icon { display:grid; place-items:center; width:48px; height:48px; flex:0 0 48px; border-radius:50%; color:#18794e; background:#e4f4eb; font-size:25px; font-weight:800; }
+.calculator-panel-heading h3,.calculator-results-heading h3 { margin:0; font:800 24px Manrope,sans-serif; letter-spacing:-.03em; }
+.calculator-panel-heading p { margin:3px 0 0; color:#697078; font-size:15px; }
+.calculator-field { display:flex; flex-direction:column; gap:8px; margin-bottom:19px; }
+.calculator-field label { font-weight:700; font-size:16px; color:#30353a; }
+.calculator-field input,.calculator-field select { width:100%; min-height:54px; padding:12px 15px; border:1px solid #cbd0d4; border-radius:5px; background:#fff; color:#292d32; font:500 19px 'DM Sans',sans-serif; outline:none; }
+.calculator-field input:focus,.calculator-field select:focus { border-color:#7e888f; box-shadow:0 0 0 3px rgba(126,136,143,.17); }
+.calculator-field small { color:#727981; font-size:14px; line-height:1.55; }
+.calculator-actions { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:8px; }
+.calculator-actions .button { border:0; cursor:pointer; }
+.calculator-clear { padding:12px 4px; border:0; background:none; color:#555e65; font:700 15px 'DM Sans',sans-serif; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.calculator-input-note { margin:18px 0 0; color:#70777e; font-size:14px; line-height:1.65; }
+.calculator-results-panel { border-top:4px solid #aeb4ba; }
+.calculator-results-heading { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:22px; }
+.calculator-results-heading .eyebrow { margin:0 0 5px; color:#a33a44; }
+.tax-year-pill { padding:7px 11px; border:1px solid #d9dcdf; border-radius:30px; color:#505960; font-size:13px; font-weight:800; white-space:nowrap; }
+.calculator-main-result { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:19px 20px; background:#eaf6ef; border:1px solid #cde7d7; border-radius:6px; }
+.calculator-main-result span { font-weight:700; color:#315a43; font-size:17px; }
+.calculator-main-result strong { color:#17804d; font:800 clamp(26px,3vw,36px) Manrope,sans-serif; white-space:nowrap; direction:ltr; unicode-bidi:isolate; }
+.calculator-result-list { margin-top:17px; }
+.calculator-result-row { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:15px 4px; border-bottom:1px solid #e6e8ea; }
+.calculator-result-row span { color:#535b62; font-size:16px; font-weight:600; }
+.calculator-result-row strong { font:800 20px Manrope,sans-serif; white-space:nowrap; direction:ltr; unicode-bidi:isolate; }
+.number-red { color:#bd3442 !important; }
+.number-green { color:#16814d !important; }
+.total-row { margin-top:4px; padding:17px 13px; border:1px solid #f0d4d7; border-radius:5px; background:#fff4f4; }
+.total-row span { color:#78323a; font-weight:800; }
+.total-row strong { font-size:23px; }
+.takehome-row { margin-top:10px; padding:17px 13px; border:1px solid #cde7d7; border-radius:5px; background:#eff8f2; }
+.takehome-row span { color:#315a43; font-weight:800; }
+.takehome-row strong { font-size:23px; }
+.calculator-result-prompt { margin:18px 0 0; color:#6e767d; font-size:14px; line-height:1.6; }
+.calculator-result-prompt[hidden] { display:none; }
+.calculator-disclaimer { margin-top:22px; padding:20px 23px; border:1px solid #d9dcdf; border-left:4px solid #b83a45; border-radius:5px; background:#f7f8f8; color:#5d666e; }
+.calculator-disclaimer strong { display:block; margin-bottom:8px; color:#353a3f; font-size:16px; }
+.calculator-disclaimer p { margin:7px 0; font-size:14px; line-height:1.7; }
+.calculator-source-links { display:flex; flex-wrap:wrap; gap:12px 22px; margin-top:12px; }
+.calculator-source-links a { color:#a33440; font-size:14px; font-weight:700; text-underline-offset:3px; }
+
+/* Arabic: preserve the existing Arabic font scale while giving the new sections matching RTL treatment. */
+html[lang="ar"] .reviews-section,
+html[lang="ar"] .tax-calculator-section { direction:rtl; }
+html[lang="ar"] .review-card { text-align:right; }
+html[lang="ar"] .review-card blockquote,
+html[lang="ar"] .review-client-type,
+html[lang="ar"] .calculator-input-panel,
+html[lang="ar"] .calculator-results-panel,
+html[lang="ar"] .calculator-disclaimer { font-family:'Noto Sans Arabic',Tahoma,Arial,sans-serif; }
+html[lang="ar"] .review-card blockquote { font-size:19px !important; line-height:1.95 !important; }
+html[lang="ar"] .calculator-field label,
+html[lang="ar"] .calculator-main-result span,
+html[lang="ar"] .calculator-result-row span,
+html[lang="ar"] .calculator-panel-heading h3,
+html[lang="ar"] .calculator-results-heading h3 { font-size:19px !important; line-height:1.85 !important; }
+html[lang="ar"] .calculator-field input,
+html[lang="ar"] .calculator-field select { direction:ltr; text-align:left; }
+html[lang="ar"] .calculator-main-result,
+html[lang="ar"] .calculator-result-row { direction:rtl; }
+html[lang="ar"] .calculator-main-result strong,
+html[lang="ar"] .calculator-result-row strong { direction:ltr; unicode-bidi:isolate; }
+html[lang="ar"] .calculator-actions { flex-direction:row-reverse; justify-content:flex-start; }
+html[lang="ar"] .calculator-disclaimer { border-left:1px solid #d9dcdf; border-right:4px solid #b83a45; }
+html[lang="ar"] .calculator-disclaimer p { font-size:16px !important; line-height:1.9 !important; }
+html[lang="ar"] .calculator-source-links { direction:rtl; }
+
+@media(max-width:1100px) {
+  .nav { gap:16px; }
+  .nav a { font-size:14px; }
+}
+@media(max-width:900px) {
+  .review-grid { grid-template-columns:1fr 1fr; }
+  .tax-calculator-shell { grid-template-columns:1fr; }
+}
+@media(max-width:650px) {
+  .review-grid { grid-template-columns:1fr; gap:16px; }
+  .review-card { padding:20px; }
+  .review-screenshot-frame { height:130px; }
+  .calculator-input-panel,.calculator-results-panel { padding:20px; }
+  .calculator-result-row { gap:10px; }
+  .calculator-result-row span { font-size:15px; }
+  .calculator-result-row strong { font-size:18px; }
+  .calculator-main-result strong { font-size:26px; }
+  html[lang="en-GB"] .lead,
+  html[lang="en-GB"] .section-heading > p:last-child,
+  html[lang="en-GB"] .service-card p,
+  html[lang="en-GB"] .price-card p,
+  html[lang="en-GB"] .price-card li,
+  html[lang="en-GB"] .referral-copy > p:last-child,
+  html[lang="en-GB"] .referral-steps p,
+  html[lang="en-GB"] .step-grid p,
+  html[lang="en-GB"] .about-copy p,
+  html[lang="en-GB"] .contact > div > p:not(.eyebrow) { font-size:18px !important; line-height:1.75 !important; }
+}
