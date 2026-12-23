@@ -2535,3 +2535,219 @@ html[dir="rtl"] #about .about-story-stat span { text-align:right; }
   #about .about-story-copy .about-story-highlight { font-size:17px !important; padding:15px 16px !important; }
   html[dir="rtl"] #about .about-story-rail { direction:rtl; }
 }
+
+
+/* ===== LM Accounts About section: desktop width and hierarchy correction ===== */
+#about.about-story {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+  padding:clamp(58px,6vw,92px) clamp(26px,5.2vw,92px) !important;
+}
+#about.about-story .about-story-shell {
+  display:block !important;
+  width:100% !important;
+  max-width:1480px !important;
+  margin:0 auto !important;
+  box-sizing:border-box !important;
+}
+#about.about-story .about-story-heading {
+  width:100% !important;
+  max-width:1180px !important;
+  margin:0 0 clamp(28px,3.5vw,46px) !important;
+}
+#about.about-story .about-story-heading h2 {
+  max-width:none !important;
+  font-size:clamp(38px,4vw,58px) !important;
+  line-height:1.12 !important;
+}
+#about.about-story .about-story-intro {
+  width:100% !important;
+  max-width:1120px !important;
+  font-size:clamp(18px,1.25vw,21px) !important;
+  line-height:1.85 !important;
+}
+#about.about-story .about-story-layout {
+  display:grid !important;
+  width:100% !important;
+  max-width:none !important;
+  grid-template-columns:minmax(270px,340px) minmax(0,1fr) !important;
+  gap:clamp(30px,4vw,64px) !important;
+  align-items:stretch !important;
+  box-sizing:border-box !important;
+}
+#about.about-story .about-story-rail {
+  width:100% !important;
+  min-width:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:16px !important;
+}
+#about.about-story .about-profile {
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  padding:16px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:10px !important;
+  background:#fff !important;
+  border:1px solid #dfe3e5 !important;
+  border-radius:14px !important;
+  box-shadow:0 9px 26px rgba(35,40,45,.06) !important;
+}
+#about.about-story .about-profile img {
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  height:auto !important;
+  aspect-ratio:4 / 5 !important;
+  object-fit:cover !important;
+  border:3px solid #f2f3f4 !important;
+  border-radius:10px !important;
+}
+#about.about-story .about-profile span {
+  display:block !important;
+  width:100% !important;
+  font-size:11px !important;
+  line-height:1.5 !important;
+  letter-spacing:.12em !important;
+  text-align:center !important;
+}
+#about.about-story .about-story-stats {
+  width:100% !important;
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  gap:10px !important;
+}
+#about.about-story .about-story-stat {
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  padding:13px 16px !important;
+  gap:14px !important;
+}
+#about.about-story .about-story-stat strong {
+  font-size:30px !important;
+  min-width:42px !important;
+}
+#about.about-story .about-story-stat span {
+  font-size:11px !important;
+  line-height:1.5 !important;
+  letter-spacing:.07em !important;
+}
+#about.about-story .about-story-copy {
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  padding:clamp(28px,3vw,46px) !important;
+  border-radius:14px !important;
+}
+#about.about-story .about-story-copy p {
+  width:100% !important;
+  max-width:none !important;
+  margin:0 0 21px !important;
+  font-size:clamp(17px,1.15vw,19px) !important;
+  line-height:1.85 !important;
+}
+#about.about-story .about-story-copy .about-story-highlight {
+  padding:21px 24px !important;
+  margin:8px 0 25px !important;
+  font-size:clamp(18px,1.25vw,21px) !important;
+  line-height:1.7 !important;
+}
+#about.about-story .about-story-signoff {
+  width:100% !important;
+  margin-top:10px !important;
+}
+#about.about-story .about-story-signoff strong { font-size:19px !important; }
+#about.about-story .about-story-signoff em { font-size:16px !important; }
+html[dir="rtl"] #about.about-story .about-profile span { text-align:center !important; }
+html[dir="rtl"] #about.about-story .about-story-stat { flex-direction:row !important; }
+
+/* Smaller desktop/tablet: preserve a broad reading column, never a squeezed sidebar. */
+@media (min-width:801px) and (max-width:1100px) {
+  #about.about-story { padding:56px 34px !important; }
+  #about.about-story .about-story-layout {
+    grid-template-columns:minmax(230px,280px) minmax(0,1fr) !important;
+    gap:26px !important;
+  }
+  #about.about-story .about-story-copy { padding:26px !important; }
+}
+
+/* Phone and narrow windows: stack the story at full available width. */
+@media (max-width:800px) {
+  #about.about-story { padding:46px 22px !important; }
+  #about.about-story .about-story-shell,
+  #about.about-story .about-story-heading,
+  #about.about-story .about-story-layout,
+  #about.about-story .about-story-copy { width:100% !important; max-width:none !important; }
+  #about.about-story .about-story-layout { grid-template-columns:minmax(0,1fr) !important; gap:18px !important; }
+  #about.about-story .about-story-rail {
+    display:grid !important;
+    grid-template-columns:minmax(120px,190px) minmax(0,1fr) !important;
+    align-items:center !important;
+    gap:15px !important;
+  }
+  #about.about-story .about-profile { padding:10px !important; }
+  #about.about-story .about-profile img { aspect-ratio:1 / 1 !important; border-radius:9px !important; }
+  #about.about-story .about-story-stats { grid-template-columns:1fr !important; gap:8px !important; }
+  #about.about-story .about-story-stat { padding:9px 11px !important; gap:8px !important; }
+  #about.about-story .about-story-stat strong { font-size:22px !important; min-width:30px !important; }
+  #about.about-story .about-story-stat span { font-size:9px !important; }
+  #about.about-story .about-story-copy { padding:23px 20px !important; }
+  #about.about-story .about-story-copy p { font-size:17px !important; line-height:1.8 !important; }
+}
+@media (max-width:520px) {
+  #about.about-story { padding:40px 18px !important; }
+  #about.about-story .about-story-heading h2 { font-size:34px !important; }
+  #about.about-story .about-story-rail { grid-template-columns:112px minmax(0,1fr) !important; gap:12px !important; }
+  #about.about-story .about-profile { padding:8px !important; }
+  #about.about-story .about-profile span { font-size:8px !important; letter-spacing:.04em !important; }
+  #about.about-story .about-story-stat { padding:8px 9px !important; }
+  #about.about-story .about-story-stat strong { font-size:20px !important; min-width:26px !important; }
+  #about.about-story .about-story-stat span { font-size:8px !important; line-height:1.35 !important; }
+  #about.about-story .about-story-copy { padding:20px 17px !important; }
+}
+
+/* Ensure the refined testimonial system stays in a tidy hierarchy. */
+.reviews-section .review-grid {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:22px !important;
+  width:100% !important;
+  align-items:stretch !important;
+}
+.reviews-section .review-support-grid {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  grid-auto-rows:1fr !important;
+  gap:18px !important;
+  width:100% !important;
+  align-items:stretch !important;
+}
+.reviews-section .review-card-support,
+.reviews-section .review-card-support:last-child {
+  width:100% !important;
+  min-width:0 !important;
+  min-height:238px !important;
+  height:100% !important;
+  grid-column:auto !important;
+  margin:0 !important;
+}
+@media (max-width:900px) {
+  .reviews-section .review-support-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .reviews-section .review-card-support:last-child { grid-column:1 / -1 !important; width:calc(50% - 9px) !important; justify-self:center !important; }
+}
+@media (max-width:640px) {
+  .reviews-section .review-support-grid { grid-template-columns:minmax(0,1fr) !important; grid-auto-rows:auto !important; }
+  .reviews-section .review-card-support,
+  .reviews-section .review-card-support:last-child { width:100% !important; min-height:0 !important; height:auto !important; grid-column:auto !important; }
+}
