@@ -1863,3 +1863,98 @@ html[lang="ar"] .calculator-source-links { direction:rtl; }
   html[lang="en-GB"] .about-copy p,
   html[lang="en-GB"] .contact > div > p:not(.eyebrow) { font-size:18px !important; line-height:1.75 !important; }
 }
+
+
+/* LM Accounts preview refinement: review wall, compact services/pricing and always-visible mobile language switch. */
+.services-pricing-group { padding-top:76px !important; padding-bottom:72px !important; }
+.services-pricing-group .pricing.compact-pricing {
+  display:block !important;
+  margin-top:42px !important;
+  padding:32px 0 0 !important;
+  background:transparent !important;
+  border-top:1px solid #d9dcdf;
+}
+.services-pricing-group .compact-pricing > div:first-child {
+  display:flex !important; align-items:baseline; flex-wrap:wrap; column-gap:24px; row-gap:4px; margin-bottom:22px;
+}
+.services-pricing-group .compact-pricing .eyebrow { margin:0; }
+.services-pricing-group .compact-pricing h2 { margin:0; font-size:clamp(28px,3vw,36px); }
+.services-pricing-group .compact-pricing > div:first-child > p:last-child { margin:0; max-width:100%; font-size:15px; }
+.services-pricing-group .compact-pricing .price-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.services-pricing-group .compact-pricing .price-card { padding:22px; height:100%; border-radius:8px; box-shadow:0 7px 20px rgba(35,40,45,.04); }
+.services-pricing-group .compact-pricing .price-card ul { min-height:0; }
+
+/* Reviews are now text-first cards: no tiny full-screen screenshots inside the cards. */
+.reviews-section { background:linear-gradient(180deg,#f5f6f6 0%,#eef0f1 100%); overflow:hidden; }
+.reviews-section .section-heading { max-width:780px; }
+.review-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:20px 22px; margin-top:34px; align-items:start; }
+.review-card { position:relative; grid-column:span 6; min-width:0; padding:27px 29px 24px; border:1px solid #d9dcdf; border-radius:13px; background:#fff; box-shadow:0 13px 32px rgba(33,38,43,.07); overflow:hidden; }
+.review-card:nth-child(1) { grid-column:span 7; margin-top:0; }
+.review-card:nth-child(2) { grid-column:span 5; margin-top:24px; }
+.review-card:nth-child(3) { grid-column:span 5; margin-top:-5px; }
+.review-card:nth-child(4) { grid-column:span 7; margin-top:17px; }
+.review-card:before { content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#aeb4ba,#e3e6e8,#aeb4ba); }
+.review-card-featured:before { background:linear-gradient(90deg,#a93643,#d9b15d,#aeb4ba); }
+.review-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:17px; }
+.review-stars { color:#e5a11b; font-size:23px; letter-spacing:2px; line-height:1; white-space:nowrap; }
+.review-source-label { display:inline-flex; align-items:center; gap:6px; color:#6b737a; font-size:12px; font-weight:700; white-space:nowrap; }
+.google-g-mark { display:inline-grid; place-items:center; width:19px; height:19px; flex:0 0 19px; border-radius:50%; background:#fff; color:#4285f4; border:1px solid #e5e7e9; font:800 13px Arial,sans-serif; }
+.review-card blockquote { position:relative; z-index:1; margin:0 0 22px; padding:0; color:#30353a; font-size:18px; font-weight:600; line-height:1.65; flex:1; }
+.review-author { display:flex; align-items:center; gap:11px; padding-top:14px; border-top:1px solid #eceeef; position:relative; }
+.review-initials { display:grid; place-items:center; width:38px; height:38px; flex:0 0 38px; border-radius:50%; background:#e9ecee; color:#34383d; font:800 12px Manrope,sans-serif; }
+.review-author > span:nth-child(2) { display:flex; flex-direction:column; min-width:0; }
+.review-author strong { color:#34383d; font-size:14px; font-weight:800; }
+.review-author small { color:#7a8289; font-size:11px; margin-top:2px; }
+.review-quote-mark { position:absolute; right:6px; bottom:-18px; color:#e6e8ea; font:800 58px Georgia,serif; line-height:1; pointer-events:none; }
+.review-card:nth-child(2), .review-card:nth-child(3) { background:#fff; }
+.review-card:nth-child(3) { border-color:#cbd0d4; box-shadow:0 16px 34px rgba(33,38,43,.09); }
+html[lang="ar"] .review-card { text-align:right; }
+html[lang="ar"] .review-card blockquote { font-size:19px !important; line-height:1.9 !important; }
+html[lang="ar"] .review-author { direction:rtl; }
+html[lang="ar"] .review-quote-mark { right:auto; left:6px; }
+html[lang="ar"] .google-review-cta { direction:rtl; }
+.google-review-cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-top:16px; padding:11px 14px; min-height:46px; border:1px solid rgba(255,255,255,.3); border-radius:7px; background:rgba(255,255,255,.08); color:#fff; text-decoration:none; font-size:13px; font-weight:700; transition:background .2s ease,transform .2s ease; }
+.google-review-cta:hover { background:rgba(255,255,255,.16); transform:translateY(-2px); }
+.google-review-cta .google-g-mark { width:24px; height:24px; flex-basis:24px; font-size:16px; }
+footer a[href*="g.page"] { color:#f0d28a !important; font-weight:700; }
+
+/* The language control sits in the header, not inside the mobile menu, so Arabic users can always switch back. */
+.site-header > .language-toggle { flex:0 0 auto; margin:0 0 0 18px !important; order:4; }
+@media (max-width:1100px) {
+  .services-pricing-group .compact-pricing .price-cards { gap:12px; }
+  .services-pricing-group .compact-pricing .price-card { padding:18px; }
+}
+@media (max-width:900px) {
+  .review-grid { grid-template-columns:repeat(12,minmax(0,1fr)) !important; }
+  .services-pricing-group .compact-pricing .price-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .services-pricing-group .compact-pricing .price-card:last-child { grid-column:1 / -1; }
+  .review-card:nth-child(n) { grid-column:span 6; margin-top:0; }
+}
+@media (max-width:800px) {
+  .site-header { direction:ltr !important; gap:9px; padding-left:16px; padding-right:16px; }
+  .site-header > .brand { flex:1 1 auto; min-width:0; }
+  .site-header > .menu-toggle { order:2; flex:0 0 36px; padding:3px; }
+  .site-header > .language-toggle { order:3; flex:0 0 auto; margin:0 !important; padding:7px 9px !important; min-width:58px !important; min-height:40px !important; border-radius:7px !important; box-shadow:0 3px 12px rgba(35,40,45,.08); }
+  .site-header > .language-toggle .language-toggle-label { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important; }
+  .site-header > .language-toggle .language-toggle-target { padding:0 !important; border:0 !important; gap:5px !important; }
+  .site-header > .language-toggle .language-toggle-target b { font-size:13px !important; }
+  .site-header > .language-toggle .language-flag { width:24px !important; height:16px !important; flex-basis:24px !important; }
+  .nav { order:4; }
+  .services-pricing-group { padding-top:60px !important; padding-bottom:56px !important; }
+  .services-pricing-group .compact-pricing { margin-top:32px !important; padding-top:26px !important; }
+  .review-grid { gap:16px; }
+}
+@media (max-width:620px) {
+  .review-grid { display:flex; flex-direction:column; gap:15px; }
+  .review-card:nth-child(n) { width:100%; margin:0; padding:22px 20px; transform:none; }
+  .review-card blockquote { font-size:17px; line-height:1.65; }
+  html[lang="ar"] .review-card blockquote { font-size:18px !important; line-height:1.85 !important; }
+  .review-card-top { margin-bottom:13px; }
+  .review-stars { font-size:21px; }
+  .services-pricing-group .compact-pricing .price-cards { grid-template-columns:1fr; }
+  .services-pricing-group .compact-pricing .price-card:last-child { grid-column:auto; }
+  .services-pricing-group .compact-pricing > div:first-child { display:block !important; }
+  .services-pricing-group .compact-pricing h2 { margin:8px 0 6px; }
+  .services-pricing-group .compact-pricing > div:first-child > p:last-child { font-size:15px; }
+  .google-review-cta { width:fit-content; max-width:100%; }
+}

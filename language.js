@@ -33,7 +33,13 @@
         'THE PROCESS':'الخطوات','Getting started is simple.':'البدء معنا سهل.','Get in touch':'تواصل معنا','Tell us what work you do and what tax support you need.':'أخبرنا بطبيعة عملك ونوع الدعم الضريبي الذي تحتاج إليه.','We explain what\'s needed':'نوضح لك المطلوب','We\'ll outline the information and records needed before starting.':'سنوضح المعلومات والسجلات المطلوبة قبل البدء.','Agree the service':'نتفق على الخدمة','We\'ll confirm the scope, price and next steps with you.':'سنؤكد لك نطاق الخدمة والسعر والخطوات التالية.',
     'YOUR LM ACCOUNTS CONTACT':'جهة التواصل في LM Accounts','ABOUT LM ACCOUNTS':'عن LM Accounts','Personal support. Clear explanations.':'دعم شخصي وشروحات واضحة.','LM Accounts focuses on practical tax-return support for self-employed taxi, private hire and delivery drivers. I aim to make the process clear, organised and straightforward, with a direct point of contact throughout.':'تركّز LM Accounts على تقديم دعم عملي للإقرارات الضريبية لسائقي سيارات الأجرة والنقل الخاص والتوصيل العاملين لحسابهم الخاص. أهدف إلى جعل الإجراءات واضحة ومنظمة ومباشرة، مع توفير جهة اتصال محددة طوال فترة الخدمة.','We will explain the service being provided and any limitations before accepting an engagement.':'سنوضح الخدمة المقدمة وأي حدود أو استثناءات متعلقة بها قبل قبول التكليف.',
     'LET\'S TALK':'لنتحدث','Need help with your tax return?':'هل تحتاج إلى مساعدة بشأن إقرارك الضريبي؟','Send us a message and tell us briefly what you need help with. Please don\'t send your National Insurance number, UTR, passwords or tax documents through an ordinary WhatsApp message or this website.':'أرسل لنا رسالة واشرح بإيجاز نوع المساعدة التي تحتاج إليها. يُرجى عدم إرسال رقم التأمين الوطني أو الرقم الضريبي أو كلمات المرور أو المستندات الضريبية عبر رسالة واتساب عادية أو من خلال هذا الموقع.','WhatsApp:':'واتساب:','FOLLOW US ON':'تابعنا على','Email':'البريد الإلكتروني','or email':'أو البريد الإلكتروني','WhatsApp':'واتساب','Facebook ↗':'فيسبوك ↗','Instagram ↗':'إنستغرام ↗','Back to top ↑':'العودة إلى الأعلى ↑','Home':'الرئيسية','All rights reserved.':'جميع الحقوق محفوظة.',
-    'LM ACCOUNTS · CLIENT DETAILS':'LM Accounts · بيانات العميل','Complete your client form.':'أكمل نموذج بيانات العميل.','Choose the language you prefer. The form will open securely through Google Forms, where you can enter and submit your information online.':'اختر اللغة التي تفضلها. سيتم فتح النموذج بأمان عبر نماذج Google، حيث يمكنك إدخال معلوماتك وإرسالها عبر الإنترنت.','ENGLISH':'الإنجليزية','Tax Return 25/26 Questionnaire Form':'استبيان الإقرار الضريبي ٢٥/٢٦','Complete the questionnaire for your 2025/26 Self Assessment tax return.':'أكمل الاستبيان الخاص بإقرارك الضريبي للسنة الضريبية ٢٠٢٥/٢٦.','Open questionnaire ↗':'افتح الاستبيان ↗','Need help completing the form?':'هل تحتاج إلى مساعدة في تعبئة النموذج؟','Message LM Accounts on WhatsApp':'راسل LM Accounts عبر واتساب','Please use the Google Form to provide the requested information. Do not send passwords, sign-in codes or online banking details.':'يرجى استخدام نموذج Google لتقديم المعلومات المطلوبة. لا ترسل كلمات المرور أو رموز تسجيل الدخول أو بيانات الخدمات المصرفية عبر الإنترنت.'
+    'LM ACCOUNTS · CLIENT DETAILS':'LM Accounts · بيانات العميل','Complete your client form.':'أكمل نموذج بيانات العميل.','Choose the language you prefer. The form will open securely through Google Forms, where you can enter and submit your information online.':'اختر اللغة التي تفضلها. سيتم فتح النموذج بأمان عبر نماذج Google، حيث يمكنك إدخال معلوماتك وإرسالها عبر الإنترنت.','ENGLISH':'الإنجليزية','Tax Return 25/26 Questionnaire Form':'استبيان الإقرار الضريبي ٢٥/٢٦','Complete the questionnaire for your 2025/26 Self Assessment tax return.':'أكمل الاستبيان الخاص بإقرارك الضريبي للسنة الضريبية ٢٠٢٥/٢٦.','Open questionnaire ↗':'افتح الاستبيان ↗','Need help completing the form?':'هل تحتاج إلى مساعدة في تعبئة النموذج؟','Message LM Accounts on WhatsApp':'راسل LM Accounts عبر واتساب','Please use the Google Form to provide the requested information. Do not send passwords, sign-in codes or online banking details.':'يرجى استخدام نموذج Google لتقديم المعلومات المطلوبة. لا ترسل كلمات المرور أو رموز تسجيل الدخول أو بيانات الخدمات المصرفية عبر الإنترنت.',
+'Write us a Google review':'اكتب لنا مراجعة على Google','Google review':'مراجعة على Google','Google review ↗':'مراجعة على Google ↗','Google customer review':'مراجعة من أحد عملاء Google',
+    'Excellent service! Very professional, helpful, and friendly. My tax return was handled smoothly and efficiently, and everything was explained clearly. I really appreciate the support and would highly recommend their services to anyone looking for help with tax returns. Thank you for the great service!':'خدمة ممتازة! احترافية عالية ومساعدة وودودة. تم التعامل مع إقراري الضريبي بسلاسة وكفاءة، وتم شرح كل شيء بوضوح. أقدّر الدعم كثيرًا وأوصي بخدماتهم بشدة لكل من يحتاج إلى مساعدة في الإقرارات الضريبية. شكرًا لكم على الخدمة الرائعة!',
+    'An excellent experience with the team. High professionalism and extreme precision in managing accounts. I highly recommend working with them.':'تجربة ممتازة مع الفريق. احترافية عالية ودقة كبيرة في إدارة الحسابات. أوصي بشدة بالتعامل معهم.',
+    'The accountant is excellent and respectable, and I advise everyone to deal with him for peace of mind.':'المحاسب ممتاز ومحترم، وأنصح الجميع بالتعامل معه لراحة البال.',
+    'Honestly, my experience with LM Accounts has been absolutely fantastic! They helped me with my tax return as an Amazon Flex delivery driver, and the whole process was incredibly smooth, professional and straightforward, from the very first step right through to completion.':'كانت تجربتي مع LM Accounts رائعة بكل صراحة! ساعدوني في إعداد إقراري الضريبي بصفتي سائق توصيل لدى Amazon Flex، وكانت العملية سلسة واحترافية وواضحة تمامًا منذ الخطوة الأولى وحتى الانتهاء.',
+    'Alighafoor Ahmed':'Alighafoor Ahmed','Sameh Hassani':'Sameh Hassani','Rami Shublaq':'Rami Shublaq','Amazon Flex driver':'سائق Amazon Flex'
   };
 
   const originals = new WeakMap();
@@ -55,6 +61,7 @@
           'MTD quarterly update deadlines':'مواعيد التحديثات الربع سنوية لنظام الضرائب الرقمي',
           'Supported driver platforms':'منصات السائقين التي نعمل معها',
           'Follow LM Accounts on social media':'تابع LM Accounts على وسائل التواصل الاجتماعي',
+          '5 out of 5 stars':'٥ نجوم من أصل ٥',
           'Message LM Accounts on WhatsApp at 07763 501595':'راسل LM Accounts عبر واتساب على الرقم 07763 501595'
         };
         if (labels[original]) el.setAttribute('aria-label', labels[original]);
@@ -103,12 +110,17 @@
     });
 
     document.querySelectorAll('[data-language-toggle]').forEach(button => {
+      const compact = window.matchMedia && window.matchMedia('(max-width: 800px)').matches;
       if (arabic) {
-        button.innerHTML = `<span class="language-toggle-label">تغيير اللغة</span><span class="language-toggle-target">${ukFlag}<b lang="en">EN · English</b></span>`;
+        button.innerHTML = compact
+          ? `<span class="language-toggle-label language-sr-only">تغيير اللغة</span><span class="language-toggle-target">${ukFlag}<b lang="en">EN</b></span>`
+          : `<span class="language-toggle-label">تغيير اللغة</span><span class="language-toggle-target">${ukFlag}<b lang="en">EN · English</b></span>`;
         button.setAttribute('aria-label', 'تغيير لغة الموقع إلى الإنجليزية');
         button.title = 'Switch website to English';
       } else {
-        button.innerHTML = `<span class="language-toggle-label">Change language</span><span class="language-toggle-target">${arFlag}<b lang="ar">AR · العربية</b></span>`;
+        button.innerHTML = compact
+          ? `<span class="language-toggle-label language-sr-only">Change language</span><span class="language-toggle-target">${arFlag}<b lang="ar">AR</b></span>`
+          : `<span class="language-toggle-label">Change language</span><span class="language-toggle-target">${arFlag}<b lang="ar">AR · العربية</b></span>`;
         button.setAttribute('aria-label', 'Change website language to Arabic');
         button.title = 'تغيير لغة الموقع إلى العربية';
       }
@@ -120,17 +132,26 @@
 
   function init() {
     const nav = document.querySelector('.nav');
-    if (nav && !nav.querySelector('[data-language-toggle]')) {
-      const button = document.createElement('button');
+    const header = document.querySelector('.site-header');
+    let button = document.querySelector('[data-language-toggle]');
+    if (!button) {
+      button = document.createElement('button');
       button.type = 'button';
       button.className = 'language-toggle';
       button.dataset.languageToggle = 'true';
-      button.addEventListener('click', () => applyLanguage(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
-      nav.appendChild(button);
+      button.addEventListener('click', () => {
+        applyLanguage(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+        if (nav) nav.classList.remove('open');
+        const menuToggle = document.querySelector('.menu-toggle');
+        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+      });
     }
+    // Keep the switch as a direct header child, outside the collapsible mobile navigation.
+    if (header && nav && button.parentElement !== header) header.insertBefore(button, nav);
     let saved = 'en';
     try { saved = localStorage.getItem('lm-accounts-language') === 'ar' ? 'ar' : 'en'; } catch (_) { /* Default to English. */ }
     applyLanguage(saved);
+    window.addEventListener('resize', () => applyLanguage(document.documentElement.lang === 'ar' ? 'ar' : 'en'), {passive:true});
     window.LMAccountsLanguage = {applyLanguage};
   }
 
