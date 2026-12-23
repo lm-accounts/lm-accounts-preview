@@ -1,11 +1,11 @@
-LM Accounts preview website update
+LM Accounts – Premium Google Reviews Update
 
-Upload these four files directly into the ROOT of the lm-accounts-preview GitHub repository, replacing the existing versions:
+Replace these files in the ROOT of the lm-accounts-preview repository:
 - index.html
-- forms.html
 - styles.css
 - language.js
 
-Do not delete or replace the existing assets folder or script.js.
-Commit the changes, wait for GitHub Pages to deploy, then refresh the preview with Ctrl+F5.
-The official lm-accounts.github.io repository is not included or changed.
+Keep the existing assets folder, script.js and forms.html.
+This update changes the reviews section only, retains the current mobile drawer and Arabic header ordering, and includes English/Arabic translations for the new review labels and links.
+
+After committing, refresh with Ctrl+F5. Check both English and Arabic, desktop and mobile.

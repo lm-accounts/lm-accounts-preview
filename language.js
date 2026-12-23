@@ -24,6 +24,7 @@
 
     'Reviews':'آراء العملاء','Tax calculator':'حاسبة الضرائب',
     'CLIENT FEEDBACK':'آراء العملاء','What clients say about LM Accounts.':'ماذا يقول عملاؤنا عن LM Accounts.','Real feedback shared by clients who have used our services.':'آراء حقيقية من عملاء استفادوا من خدماتنا.','Google review':'مراجعة على Google','Amazon Flex driver':'سائق Amazon Flex','Client feedback':'رأي عميل','Client recommendation':'توصية من عميل',
+    'FEATURED CLIENT REVIEW':'مراجعة مميزة من أحد العملاء','MORE CLIENT FEEDBACK':'آراء إضافية من العملاء','Three more experiences shared by clients':'ثلاث تجارب أخرى شاركها عملاؤنا','Five-star feedback from LM Accounts clients':'تقييمات بخمس نجوم من عملاء LM Accounts','Read all Google reviews':'اقرأ جميع مراجعات Google','Write us a review':'اكتب لنا مراجعة','Google':'Google',
     'One of the best experiences I’ve had with an accounting firm here in the UK.':'كانت من أفضل التجارب التي خضتها مع مكتب محاسبة في المملكة المتحدة.','High professionalism and extreme precision in managing accounts.':'احترافية عالية ودقة كبيرة في إدارة الحسابات.','The accountant is excellent and respectable. I recommend dealing with him for peace of mind.':'المحاسب ممتاز ومحترم، وأنصح بالتعامل معه براحة واطمئنان.',
     'FREE TAX ESTIMATOR · 2026/27':'حاسبة تقديرية مجانية للضرائب · ٢٠٢٦/٢٧','Estimate your tax and National Insurance.':'احسب تقدير ضريبة الدخل والتأمين الوطني.','Enter your annual self-employed income and allowable business expenses to see an estimate of your profit, Income Tax and Class 4 National Insurance.':'أدخل إجمالي دخلك السنوي من العمل الحر ومصروفات العمل المسموح بخصمها للحصول على تقدير للربح وضريبة الدخل والتأمين الوطني من الفئة الرابعة.',
     'Your figures':'بياناتك','Use figures for the full 2026/27 tax year.':'أدخل أرقام السنة الضريبية كاملة ٢٠٢٦/٢٧.','Annual business income (£)':'إجمالي دخل العمل السنوي (£)','Total self-employed turnover before expenses.':'إجمالي إيرادات العمل الحر قبل خصم المصروفات.','Total allowable business expenses (£)':'إجمالي مصروفات العمل المسموح بخصمها (£)','Only include expenses allowable under HMRC rules.':'أدرج المصروفات التي تسمح قواعد HMRC بخصمها فقط.','Where do you pay Income Tax?':'أين تدفع ضريبة الدخل؟','England, Wales or Northern Ireland':'إنجلترا أو ويلز أو أيرلندا الشمالية','Scotland':'اسكتلندا','Calculate my estimate':'احسب التقدير','Clear':'مسح','This calculator is for self-employed sole traders. Enter annual figures, not weekly or monthly amounts.':'هذه الحاسبة مخصصة للعاملين لحسابهم الخاص بصفتهم تجارًا فرديين. أدخل الأرقام السنوية وليس الأسبوعية أو الشهرية.',
@@ -143,7 +144,14 @@
         applyLanguage(document.documentElement.lang === 'ar' ? 'en' : 'ar');
         if (nav) nav.classList.remove('open');
         const menuToggle = document.querySelector('.menu-toggle');
-        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+        if (menuToggle) {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open navigation');
+          menuToggle.textContent = '☰';
+        }
+        const backdrop = document.querySelector('.nav-backdrop');
+        if (backdrop) backdrop.hidden = true;
+        document.body.classList.remove('navigation-open');
       });
     }
     // Keep the switch as a direct header child, outside the collapsible mobile navigation.
