@@ -8,7 +8,7 @@
 <title>LM Accounts | Making Tax Simple</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+Arabic:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css?v=20261223-review-layout-mobile-language-1" rel="stylesheet"/>
+<link href="styles.css?v=20261223-mobile-drawer-rtl-2" rel="stylesheet"/>
 </head>
 <body>
 <header class="site-header"><a aria-label="LM Accounts home" class="brand" href="#home"><img alt="LM Accounts metallic silver logo" src="assets/lm-accounts-logo.webp"/><span><b>LM ACCOUNTS</b><small>MAKING TAX SIMPLE</small></span></a>
@@ -213,15 +213,35 @@
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');
     if (!toggle || !nav) return;
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    let backdrop = document.querySelector('.nav-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('button');
+      backdrop.type = 'button';
+      backdrop.className = 'nav-backdrop';
+      backdrop.setAttribute('aria-label', 'Close navigation');
+      backdrop.hidden = true;
+      document.body.appendChild(backdrop);
+    }
+    const closeNav = () => {
       nav.classList.remove('open');
+      backdrop.hidden = true;
       toggle.setAttribute('aria-expanded', 'false');
-    }));
+      toggle.setAttribute('aria-label', 'Open navigation');
+      toggle.textContent = '☰';
+      document.body.classList.remove('navigation-open');
+    };
+    const openNav = () => {
+      nav.classList.add('open');
+      backdrop.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation');
+      toggle.textContent = '×';
+      document.body.classList.add('navigation-open');
+    };
+    toggle.addEventListener('click', () => nav.classList.contains('open') ? closeNav() : openNav());
+    backdrop.addEventListener('click', closeNav);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeNav(); });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
   }
 
   function initLiveTaxCalendar() {
@@ -349,5 +369,5 @@
 
 </script>
 <script src="script.js?v=20261222-fix-calculator"></script>
-<script src="language.js?v=20261223-review-layout-mobile-language-1"></script>
+<script src="language.js?v=20261223-mobile-drawer-rtl-2"></script>
 </body></html>

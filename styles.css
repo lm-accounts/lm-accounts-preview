@@ -1958,3 +1958,80 @@ footer a[href*="g.page"] { color:#f0d28a !important; font-weight:700; }
   .services-pricing-group .compact-pricing > div:first-child > p:last-child { font-size:15px; }
   .google-review-cta { width:fit-content; max-width:100%; }
 }
+
+
+/* Mobile navigation drawer: identical vertical navigation in English and Arabic. */
+.nav-backdrop[hidden] { display:none !important; }
+@media (max-width:800px) {
+  .site-header { position:sticky; top:0; z-index:1005; }
+  .site-header > .nav {
+    display:none !important;
+    position:fixed !important;
+    top:72px !important;
+    bottom:0 !important;
+    left:0 !important;
+    right:auto !important;
+    width:min(84vw,360px) !important;
+    height:calc(100dvh - 72px) !important;
+    max-height:calc(100dvh - 72px) !important;
+    overflow-y:auto !important;
+    overscroll-behavior:contain;
+    padding:24px 22px 34px !important;
+    margin:0 !important;
+    flex-direction:column !important;
+    flex-wrap:nowrap !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:0 !important;
+    background:#fff !important;
+    border:0 !important;
+    border-right:1px solid #dfe2e4 !important;
+    box-shadow:12px 0 36px rgba(28,34,39,.16) !important;
+    z-index:1007 !important;
+    direction:ltr !important;
+    text-align:left !important;
+  }
+  html[dir="rtl"] .site-header > .nav {
+    left:auto !important;
+    right:0 !important;
+    border-right:0 !important;
+    border-left:1px solid #dfe2e4 !important;
+    box-shadow:-12px 0 36px rgba(28,34,39,.16) !important;
+    direction:rtl !important;
+    text-align:right !important;
+  }
+  .site-header > .nav.open { display:flex !important; }
+  .site-header > .nav > a {
+    display:flex !important;
+    align-items:center;
+    min-height:58px;
+    width:100%;
+    padding:14px 8px !important;
+    margin:0 !important;
+    border-bottom:1px solid #eceeef;
+    font-size:17px !important;
+    line-height:1.45 !important;
+    text-align:inherit !important;
+    white-space:normal !important;
+  }
+  .site-header > .nav > a.nav-cta {
+    justify-content:center;
+    margin-top:18px !important;
+    padding:15px 18px !important;
+    border:1px solid #34383d !important;
+    border-radius:5px;
+  }
+  .nav-backdrop:not([hidden]) {
+    display:block;
+    position:fixed;
+    inset:72px 0 0;
+    width:100%;
+    height:calc(100dvh - 72px);
+    padding:0;
+    border:0;
+    background:rgba(24,29,34,.38);
+    z-index:1006;
+  }
+  .site-header > .menu-toggle { position:relative; z-index:1008; }
+  body.navigation-open { overflow:hidden; }
+}

@@ -1,0 +1,11 @@
+LM Accounts preview website update
+
+Upload these four files directly into the ROOT of the lm-accounts-preview GitHub repository, replacing the existing versions:
+- index.html
+- forms.html
+- styles.css
+- language.js
+
+Do not delete or replace the existing assets folder or script.js.
+Commit the changes, wait for GitHub Pages to deploy, then refresh the preview with Ctrl+F5.
+The official lm-accounts.github.io repository is not included or changed.
