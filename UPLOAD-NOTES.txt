@@ -1,11 +1,17 @@
-LM Accounts – Premium Google Reviews Update
+LM ACCOUNTS PREVIEW — ABOUT SECTION UPDATE
 
-Replace these files in the ROOT of the lm-accounts-preview repository:
+Upload these three files to the ROOT of the lm-accounts-preview repository, replacing existing files:
 - index.html
 - styles.css
 - language.js
 
-Keep the existing assets folder, script.js and forms.html.
-This update changes the reviews section only, retains the current mobile drawer and Arabic header ordering, and includes English/Arabic translations for the new review labels and links.
+Leave assets/, script.js, forms.html and all other files unchanged.
+Commit the changes, then refresh the preview with Ctrl+F5.
 
-After committing, refresh with Ctrl+F5. Check both English and Arabic, desktop and mobile.
+Changes:
+- Replaced the About LM Accounts copy with the founder's driver-led story.
+- Added a professional Arabic translation while keeping LM Accounts branding in English.
+- Added compact experience statistics for 7 years driving, 5 taxi companies and 5 years of tax-return experience.
+- Added responsive editorial styling for desktop and mobile, including RTL layout support.
+- Carries forward the latest review-grid styling and mobile navigation fixes.
+This package is for the preview repository only. The official live website is not changed.
