@@ -1,15 +1,16 @@
-LM ACCOUNTS — LATEST COMPLETE PREVIEW WEBSITE
+LM ACCOUNTS WEBSITE - LATEST COMPLETE PREVIEW PACKAGE
 
-This package contains the complete current preview website, not a patch.
+This ZIP contains the complete development website, not a patch.
 
-Includes:
-- English default and Arabic translation with language switch
-- Correct mobile navigation drawer and Arabic desktop tab order
-- Combined Services and Pricing section
-- Tax deadline dashboard and working 2026/27 tax estimator
-- Premium Google testimonial layout: featured review plus three supporting reviews
-- Refined founder/About section with full-width desktop layout and responsive mobile layout
-- Referral offer, client forms, WhatsApp, email and social links
-- All required assets
+Included: English and Arabic language toggle, responsive navigation, services and pricing, live UK tax deadline dashboard, Google reviews, tax estimator, referral section, driver-led About section, searchable FAQ with 15 questions and answers, client forms, contact links and all image assets.
 
-To update the preview repository, extract this ZIP and upload all files and the assets folder to the repository root, replacing existing files. Commit to main. The official live repository is not included or changed by this package.
+PUBLISH TO THE PREVIEW REPOSITORY ONLY
+1. Extract this ZIP.
+2. Upload the contents of the lm-accounts-website folder into the root of the lm-accounts-preview GitHub repository.
+3. Replace existing files and the assets folder when prompted.
+4. Commit directly to main.
+5. Refresh the preview with Ctrl+F5.
+
+Do not upload this package to the official lm-accounts.github.io repository until the preview has been approved.
+
+Tax FAQ answers provide general information only. Check current HMRC guidance for individual circumstances.

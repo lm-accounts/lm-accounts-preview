@@ -139,3 +139,73 @@
     initTaxCalculator();
   }
 })();
+
+
+/* LM Accounts FAQ search, topic filters and single-open accordion. */
+(() => {
+  'use strict';
+  function initFaq() {
+    const root = document.querySelector('.faq-section');
+    if (!root || root.dataset.faqReady === 'true') return;
+    root.dataset.faqReady = 'true';
+    const search = root.querySelector('#faq-search');
+    const filters = [...root.querySelectorAll('[data-faq-filter]')];
+    const categories = [...root.querySelectorAll('[data-faq-category]')];
+    const items = [...root.querySelectorAll('[data-faq-item]')];
+    const count = root.querySelector('#faq-results-count');
+    const noResults = root.querySelector('#faq-no-results');
+    if (!search || !filters.length || !categories.length) return;
+    let activeCategory = 'getting-to-know';
+
+    function isArabic() { return document.documentElement.lang === 'ar'; }
+    function setActiveFilter(id) {
+      filters.forEach(button => {
+        const active = button.dataset.faqFilter === id;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    function update() {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visibleCount = 0;
+      categories.forEach(category => {
+        let categoryCount = 0;
+        const categoryId = category.dataset.faqCategory;
+        const categoryIsActive = categoryId === activeCategory;
+        category.querySelectorAll('[data-faq-item]').forEach(item => {
+          const matches = !query || item.textContent.toLocaleLowerCase().includes(query);
+          const visible = query ? matches : categoryIsActive;
+          item.hidden = !visible;
+          if (visible) categoryCount += 1;
+          if (!visible && item.open) item.open = false;
+        });
+        category.hidden = categoryCount === 0;
+        visibleCount += categoryCount;
+      });
+      if (noResults) noResults.hidden = visibleCount !== 0;
+      if (count) {
+        count.textContent = isArabic()
+          ? `عرض ${new Intl.NumberFormat('ar').format(visibleCount)} من أصل ١٥ سؤالًا`
+          : `Showing ${visibleCount} of 15 questions`;
+      }
+      if (!query) setActiveFilter(activeCategory);
+      else filters.forEach(button => { button.classList.remove('is-active'); button.setAttribute('aria-pressed','false'); });
+    }
+
+    filters.forEach(button => button.addEventListener('click', () => {
+      activeCategory = button.dataset.faqFilter;
+      search.value = '';
+      categories.forEach(category => category.querySelectorAll('details[open]').forEach(item => { item.open = false; }));
+      update();
+    }));
+    search.addEventListener('input', update);
+    items.forEach(item => item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      items.forEach(other => { if (other !== item) other.open = false; });
+    }));
+    window.addEventListener('lmaccounts:languagechange', update);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFaq, {once:true});
+  else initFaq();
+})();
