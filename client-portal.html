@@ -41,15 +41,24 @@
         <div class="avatar">AD</div><div class="welcome-copy"><p class="muted small">CLIENT DASHBOARD · SAMPLE ACCOUNT</p><h2>Welcome back, Alex</h2><p class="muted">Your sample records for the 2026/27 tax year.</p></div>
         <span class="status-chip">Demo client</span>
       </div>
-      <div class="stat-grid">
+      <div class="access-selector">
+        <div><strong>Preview client access</strong><small>Switch between the two service levels to see what each client can access.</small></div>
+        <div class="access-switch" role="group" aria-label="Client access level">
+          <button type="button" class="access-btn active" data-access="basic">Self Assessment · £80</button>
+          <button type="button" class="access-btn" data-access="full">MTD / Full access</button>
+        </div>
+      </div>
+      <div id="basic-access-note" class="access-note hidden"><strong>Self Assessment access</strong><p>You can upload your tax documents and provide information for your annual tax return. Full transaction-by-transaction bookkeeping and quarterly MTD tracking are not included in this service.</p></div>
+      <div id="full-access-note" class="access-note"><strong>Full bookkeeping access</strong><p>You can record income and expenses throughout the year, upload supporting documents and review your financial summaries. MTD submission will require a separate secure software integration.</p></div>
+      <div class="stat-grid full-access-only">
         <article class="stat"><span>Total income</span><strong>£18,450</strong><small>Sample figures</small></article>
         <article class="stat"><span>Business expenses</span><strong>£4,280</strong><small>Sample figures</small></article>
         <article class="stat"><span>Estimated profit</span><strong>£14,170</strong><small>Before tax adjustments</small></article>
         <article class="stat"><span>Records complete</span><strong>78%</strong><small>Illustrative progress</small></article>
       </div>
       <div class="content-grid">
-        <article class="panel">
-          <div class="panel-title"><div><p class="eyebrow">RECORD KEEPING</p><h3>Income and expenses</h3></div><span class="tag">2026/27</span></div>
+        <article class="panel bookkeeping-panel full-access-only">
+          <div class="panel-title"><div><p class="eyebrow">SHARED RECORD KEEPING</p><h3>Income and expenses</h3></div><span class="tag">2026/27</span></div>
           <div class="bar-summary"><div><span>Income</span><strong>£18,450</strong></div><div class="bar-track"><span class="income-bar"></span></div><div><span>Expenses</span><strong>£4,280</strong></div><div class="bar-track"><span class="expense-bar"></span></div></div>
           <div class="entry-tools">
             <button class="outline-btn compact" id="show-entry-form" type="button">＋ Add income or expense</button>
@@ -72,6 +81,17 @@
             <tr data-type="income" data-amount="285"><td>Delivery earnings</td><td>Delivery income</td><td>15 Dec 2026</td><td class="right positive">+£285.00</td></tr>
           </tbody></table></div>
           <p class="footnote">Example entries only. Final tax treatment depends on the records and circumstances reviewed by LM Accounts.</p>
+        </article>
+        <article class="panel basic-access-only hidden">
+          <p class="eyebrow">SELF ASSESSMENT SERVICE</p>
+          <h3>Your annual tax return</h3>
+          <p class="muted">Use this area to provide the information and documents needed for your annual Self Assessment return.</p>
+          <ul class="task-list">
+            <li><span class="task-dot green-dot"></span><div><strong>Document collection</strong><small>Upload your income records, expense evidence and other requested documents.</small></div></li>
+            <li><span class="task-dot amber-dot"></span><div><strong>Accountant review</strong><small>LM Accounts will review the information and contact you if anything is missing.</small></div></li>
+            <li><span class="task-dot blue-dot"></span><div><strong>Tax return preparation</strong><small>Your annual return will be prepared using the information provided.</small></div></li>
+          </ul>
+          <span class="tag">Annual Self Assessment · No quarterly MTD tracking</span>
         </article>
         <article class="panel">
           <div class="panel-title"><div><p class="eyebrow">YOUR DOCUMENTS</p><h3>Document checklist</h3></div><span class="tag">2 of 3</span></div>
@@ -102,15 +122,15 @@
       </div>
       <article class="panel">
         <div class="panel-title"><div><p class="eyebrow">CLIENT MANAGEMENT</p><h3>Recent client activity</h3></div><span class="tag">Sample clients</span></div>
-        <div class="table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Service</th><th>Progress</th><th>Outstanding</th><th>Status</th></tr></thead><tbody>
-          <tr><td><strong>Alex Driver</strong><small>Sample account</small></td><td>Self Assessment</td><td>78%</td><td>Bank summary</td><td><span class="mini-status amber">Waiting</span></td></tr>
-          <tr><td><strong>Sam Courier</strong><small>Sample account</small></td><td>MTD</td><td>100%</td><td>Nothing</td><td><span class="mini-status green">Ready to review</span></td></tr>
-          <tr><td><strong>Jordan Miles</strong><small>Sample account</small></td><td>Self Assessment + MTD</td><td>42%</td><td>Income records</td><td><span class="mini-status amber">Follow up</span></td></tr>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Service</th><th>Portal access</th><th>Progress</th><th>Outstanding</th><th>Status</th></tr></thead><tbody>
+          <tr><td><strong>Alex Driver</strong><small>Sample account</small></td><td>Self Assessment</td><td>Basic</td><td>78%</td><td>Bank summary</td><td><span class="mini-status amber">Waiting</span></td></tr>
+          <tr><td><strong>Sam Courier</strong><small>Sample account</small></td><td>MTD</td><td>Full</td><td>100%</td><td>Nothing</td><td><span class="mini-status green">Ready to review</span></td></tr>
+          <tr><td><strong>Jordan Miles</strong><small>Sample account</small></td><td>Self Assessment + MTD</td><td>Full</td><td>42%</td><td>Income records</td><td><span class="mini-status amber">Follow up</span></td></tr>
         </tbody></table></div>
       </article>
       <div class="content-grid admin-bottom">
         <article class="panel"><p class="eyebrow">WORK QUEUE</p><h3>Tasks needing attention</h3><ul class="task-list"><li><span class="task-dot amber-dot"></span><div><strong>7 clients</strong><small>Have documents outstanding</small></div></li><li><span class="task-dot green-dot"></span><div><strong>5 client files</strong><small>Ready for accountant review</small></div></li><li><span class="task-dot blue-dot"></span><div><strong>3 follow-ups</strong><small>Need a client response</small></div></li></ul></article>
-        <article class="panel"><p class="eyebrow">WORKBOOK APPROACH</p><h3>Separate client records</h3><p class="muted">The intended workflow is one controlled workbook per client, with shared updates through OneDrive. This preview does not connect to OneDrive or any live workbook.</p><span class="tag">Integration planned</span></article>
+        <article class="panel"><p class="eyebrow">WORKBOOK APPROACH</p><h3>Separate client records</h3><p class="muted">All clients use the same underlying records system. Access is controlled by their service: Self Assessment clients can provide documents, while MTD / Full clients can also enter and manage transactions.</p><span class="tag">One system · Different permissions</span></article>
       </div>
     </section>
   </section>

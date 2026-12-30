@@ -9,6 +9,28 @@
     admin.classList.toggle('hidden', isClient);
   }));
 
+  // Demo access-level switch: both tiers use the same underlying records model,
+  // but only the Full tier exposes transaction-level bookkeeping and MTD tracking.
+  const accessButtons = document.querySelectorAll('.access-btn');
+  const fullNotes = document.getElementById('full-access-note');
+  const basicNotes = document.getElementById('basic-access-note');
+  const fullOnly = document.querySelectorAll('.full-access-only');
+  const basicOnly = document.querySelectorAll('.basic-access-only');
+  function setAccess(level) {
+    const isFull = level === 'full';
+    accessButtons.forEach(button => {
+      const active = button.dataset.access === level;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    fullOnly.forEach(element => element.classList.toggle('hidden', !isFull));
+    basicOnly.forEach(element => element.classList.toggle('hidden', isFull));
+    fullNotes.classList.toggle('hidden', !isFull);
+    basicNotes.classList.toggle('hidden', isFull);
+  }
+  accessButtons.forEach(button => button.addEventListener('click', () => setAccess(button.dataset.access)));
+  setAccess('full');
+
   const entryForm = document.getElementById('entry-form');
   const showForm = document.getElementById('show-entry-form');
   const cancel = document.getElementById('cancel-entry');
@@ -50,17 +72,21 @@
 
   const picker = document.getElementById('document-picker');
   const selected = document.getElementById('selected-documents');
+  const uploadLabel = document.querySelector('label[for="document-picker"]');
   picker.addEventListener('change', () => {
     selected.replaceChildren();
-    if (!picker.files.length) {
-      const note=document.createElement('span'); note.className='footnote'; note.textContent='No file selected.'; selected.appendChild(note); return;
+    if (!picker.files || picker.files.length === 0) {
+      const note=document.createElement('span'); note.className='footnote'; note.textContent='No file selected.'; selected.appendChild(note);
+      uploadLabel.textContent='＋ Choose document to upload';
+      return;
     }
+    uploadLabel.textContent='＋ Choose another document';
     Array.from(picker.files).forEach(file => {
       const item=document.createElement('div'); item.className='selected-file';
       const name=document.createElement('span'); name.textContent=file.name;
       const size=document.createElement('small'); size.textContent=(file.size/1024).toFixed(0)+' KB · selected locally only';
       item.append(name,size); selected.appendChild(item);
     });
-    window.alert('Files are selected locally for this preview only. Nothing has been uploaded or stored. Do not select real client documents.');
+    window.alert('File selected for this preview only. It has not been uploaded or stored. Do not select real client documents.');
   });
 })();

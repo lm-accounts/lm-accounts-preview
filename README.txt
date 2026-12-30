@@ -28,3 +28,14 @@ CLIENT PORTAL PROTOTYPE V2
 - Added local file selection UI for document uploads; files are not transmitted or stored.
 - No real authentication, database, secure upload, or OneDrive integration is included.
 - Do not use real client information or documents in this preview.
+
+CLIENT PORTAL PROTOTYPE V3
+- Fixed the document picker presentation so the browser's default file input is hidden and only the styled upload control is visible.
+- Improved selected-file feedback in the preview. Files remain local and are not uploaded or stored.
+
+CLIENT PORTAL PROTOTYPE V4 - ACCESS LEVELS
+- Added a client access-level switch for Self Assessment-only (basic) and MTD / Full access.
+- Basic access shows annual Self Assessment document collection and preparation progress, but hides transaction-level bookkeeping and full financial summaries.
+- Full access exposes shared income and expense entry and financial summaries. MTD submission is not connected or active.
+- Admin sample table now displays each sample client's portal access level.
+- This is still a front-end demonstration. It has no real authentication, role enforcement, database, secure uploads, or live client records.
