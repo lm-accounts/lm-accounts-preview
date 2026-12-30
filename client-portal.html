@@ -18,7 +18,7 @@
 </header>
 <main class="shell">
   <section class="intro">
-    <div><p class="eyebrow">LM ACCOUNTS · CLIENT AREA</p><h1>Your finances,<br><em>in one place.</em></h1><p class="lead">A clearer way to keep your income, expenses and tax documents organised.</p></div>
+    <div><p class="eyebrow">LM ACCOUNTS · CLIENT AREA</p><h1>Your finances,<br><em>in one place.</em></h1><p class="lead">A clearer way to record income and expenses, and keep tax documents organised.</p></div>
     <div class="intro-mark"><span>LM</span><small>CLIENT PORTAL</small></div>
   </section>
 
@@ -51,10 +51,25 @@
         <article class="panel">
           <div class="panel-title"><div><p class="eyebrow">RECORD KEEPING</p><h3>Income and expenses</h3></div><span class="tag">2026/27</span></div>
           <div class="bar-summary"><div><span>Income</span><strong>£18,450</strong></div><div class="bar-track"><span class="income-bar"></span></div><div><span>Expenses</span><strong>£4,280</strong></div><div class="bar-track"><span class="expense-bar"></span></div></div>
-          <div class="table-wrap"><table><thead><tr><th>Recent entry</th><th>Category</th><th>Date</th><th class="right">Amount</th></tr></thead><tbody>
-            <tr><td>Driving platform payout</td><td>Income</td><td>18 Dec 2026</td><td class="right positive">+£620</td></tr>
-            <tr><td>Fuel</td><td>Expense</td><td>17 Dec 2026</td><td class="right">−£74</td></tr>
-            <tr><td>Delivery earnings</td><td>Income</td><td>15 Dec 2026</td><td class="right positive">+£285</td></tr>
+          <div class="entry-tools">
+            <button class="outline-btn compact" id="show-entry-form" type="button">＋ Add income or expense</button>
+            <span class="tag">Demo entries only</span>
+          </div>
+          <form id="entry-form" class="entry-form hidden">
+            <div class="form-grid">
+              <label>Type<select id="entry-type" required><option value="income">Income</option><option value="expense">Expense</option></select></label>
+              <label>Description<input id="entry-description" maxlength="70" placeholder="e.g. Fuel or delivery payout" required></label>
+              <label>Category<select id="entry-category" required><option>Driving income</option><option>Delivery income</option><option>Fuel</option><option>Vehicle costs</option><option>Insurance</option><option>Phone</option><option>Other</option></select></label>
+              <label>Date<input id="entry-date" type="date" value="2026-12-30" required></label>
+              <label>Amount (£)<input id="entry-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+            </div>
+            <div class="form-actions"><button class="dark-btn" type="submit">Add demo entry</button><button class="text-btn" id="cancel-entry" type="button">Cancel</button></div>
+            <p class="footnote">This adds a temporary example entry in this browser only. It is not saved to an account or sent to LM Accounts.</p>
+          </form>
+          <div class="table-wrap"><table><thead><tr><th>Recent entry</th><th>Category</th><th>Date</th><th class="right">Amount</th></tr></thead><tbody id="transaction-rows">
+            <tr data-type="income" data-amount="620"><td>Driving platform payout</td><td>Driving income</td><td>18 Dec 2026</td><td class="right positive">+£620.00</td></tr>
+            <tr data-type="expense" data-amount="74"><td>Fuel</td><td>Fuel</td><td>17 Dec 2026</td><td class="right">−£74.00</td></tr>
+            <tr data-type="income" data-amount="285"><td>Delivery earnings</td><td>Delivery income</td><td>15 Dec 2026</td><td class="right positive">+£285.00</td></tr>
           </tbody></table></div>
           <p class="footnote">Example entries only. Final tax treatment depends on the records and circumstances reviewed by LM Accounts.</p>
         </article>
@@ -65,8 +80,10 @@
             <li><span class="doc-icon">✓</span><div><strong>Expense receipts</strong><small>Sample file received</small></div><span class="doc-state done">Received</span></li>
             <li><span class="doc-icon pending">!</span><div><strong>Bank summary</strong><small>Still required in this demo</small></div><span class="doc-state waiting">Needed</span></li>
           </ul>
-          <button class="outline-btn" id="upload-demo" type="button">＋ Upload a document</button>
-          <p class="footnote">Uploads are disabled in this demonstration.</p>
+          <label class="outline-btn upload-label" for="document-picker">＋ Choose document to upload</label>
+          <input id="document-picker" class="file-input" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx">
+          <div id="selected-documents" class="selected-documents" aria-live="polite"><span class="footnote">No file selected.</span></div>
+          <p class="footnote">Demo only: selecting a file does not upload, save or share it. Do not select real client documents.</p>
         </article>
       </div>
       <article class="panel next-panel">

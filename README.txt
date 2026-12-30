@@ -22,3 +22,9 @@ CLIENT PORTAL PREVIEW
 - Authentication, database, document upload/storage and OneDrive integration are not implemented.
 - Do not enter or upload real client or financial information.
 - Keep this prototype in the preview repository only until secure backend design and testing are complete.
+
+CLIENT PORTAL PROTOTYPE V2
+- Added a client-side demo form to add income and expense transactions and update sample totals in the current page session.
+- Added local file selection UI for document uploads; files are not transmitted or stored.
+- No real authentication, database, secure upload, or OneDrive integration is included.
+- Do not use real client information or documents in this preview.
