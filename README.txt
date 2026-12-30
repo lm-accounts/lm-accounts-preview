@@ -39,3 +39,8 @@ CLIENT PORTAL PROTOTYPE V4 - ACCESS LEVELS
 - Full access exposes shared income and expense entry and financial summaries. MTD submission is not connected or active.
 - Admin sample table now displays each sample client's portal access level.
 - This is still a front-end demonstration. It has no real authentication, role enforcement, database, secure uploads, or live client records.
+
+CLIENT PORTAL PROTOTYPE V5 - ACCESS SWITCH LOAD FIX
+- Cache-busted client-portal.css and client-portal.js references with v=5.
+- Client portal script now initializes after DOMContentLoaded and access buttons expose aria-pressed state.
+- Upload the complete package contents to the preview repository, replacing existing files, then hard-refresh the portal (Ctrl+F5).

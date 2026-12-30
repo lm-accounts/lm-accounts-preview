@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="client-portal.css">
+  <link rel="stylesheet" href="client-portal.css?v=5">
 </head>
 <body>
 <header class="topbar">
@@ -44,8 +44,8 @@
       <div class="access-selector">
         <div><strong>Preview client access</strong><small>Switch between the two service levels to see what each client can access.</small></div>
         <div class="access-switch" role="group" aria-label="Client access level">
-          <button type="button" class="access-btn active" data-access="basic">Self Assessment · £80</button>
-          <button type="button" class="access-btn" data-access="full">MTD / Full access</button>
+          <button type="button" class="access-btn active" aria-pressed="true" data-access="basic">Self Assessment · £80</button>
+          <button type="button" class="access-btn" aria-pressed="false" data-access="full">MTD / Full access</button>
         </div>
       </div>
       <div id="basic-access-note" class="access-note hidden"><strong>Self Assessment access</strong><p>You can upload your tax documents and provide information for your annual tax return. Full transaction-by-transaction bookkeeping and quarterly MTD tracking are not included in this service.</p></div>
@@ -136,6 +136,6 @@
   </section>
   <footer><span>© LM Accounts · Making Tax Simple</span><a href="index.html">Return to main website</a></footer>
 </main>
-<script src="client-portal.js"></script>
+<script src="client-portal.js?v=5" defer></script>
 </body>
 </html>

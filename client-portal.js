@@ -1,4 +1,4 @@
-(() => {
+document.addEventListener('DOMContentLoaded', () => {
   const buttons = document.querySelectorAll('.mode-btn');
   const client = document.getElementById('client-view');
   const admin = document.getElementById('admin-view');
@@ -89,4 +89,4 @@
     });
     window.alert('File selected for this preview only. It has not been uploaded or stored. Do not select real client documents.');
   });
-})();
+});
