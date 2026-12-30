@@ -65,3 +65,9 @@ CLIENT PORTAL PROTOTYPE V8 - INTERACTIVE CLIENT FILES
 - Internal notes can be added with a date and displayed in the selected client file.
 - These records are held only in page memory and reset when the page is refreshed. No secure database, authentication, storage, file upload backend or live client access is connected. Use fictional data only.
 \nCLIENT PORTAL PROTOTYPE V9 - CLIENT FILE OPENING FIX\n- Fixed the missing payment-history summary element that caused the client file JavaScript to stop.\n- Added a defensive check for that element and refreshed portal asset cache versions.\n- Retains the full Version 8 portal and all existing features.\n
+CLIENT PORTAL PROTOTYPE V10 - INDIVIDUAL DOCUMENT MANAGER
+- Added per-client document uploads with category selection for income, expenses, bank statements, mileage, tax documents and other.
+- Added review states: Awaiting review, Reviewed and Needs clarification.
+- Added per-document notes and a View action for locally selected files.
+- Demo files are held only in browser memory via temporary object URLs. Nothing is sent to a server or securely stored; use fictional test files only.
+- File size limit in this demo: 10 MB. Supported: PDF, JPG/JPEG, PNG, DOC/DOCX, XLS/XLSX and CSV.
