@@ -56,3 +56,11 @@ CLIENT PORTAL PROTOTYPE V7 - INDIVIDUAL CLIENT FILE
 - The client file preview shows contact details, current package, payment status, account status, sample document checklist, illustrative income/expense summary, payment history and follow-up notes.
 - New clients added in the demo also receive a View file action.
 - All information is fictional and temporary; no secure database, storage, authentication or real document handling is connected.
+
+CLIENT PORTAL PROTOTYPE V8 - INTERACTIVE CLIENT FILES
+- Client file contact details can be edited and are reflected in the admin client list.
+- Document checklist statuses can be changed; additional document requests can be added.
+- Income and expense transactions can be added per selected demo client, with live totals and estimated profit.
+- Payments can be recorded with amount, date and reference; payment history and recorded total update.
+- Internal notes can be added with a date and displayed in the selected client file.
+- These records are held only in page memory and reset when the page is refreshed. No secure database, authentication, storage, file upload backend or live client access is connected. Use fictional data only.

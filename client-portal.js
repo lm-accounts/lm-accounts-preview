@@ -138,31 +138,67 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Individual client file preview. All displayed records are fictional demo data.
+  // Interactive individual client files. Demo data is held in memory for this page session only.
   const detailPanel = document.getElementById('client-detail-panel');
   const closeDetail = document.getElementById('close-client-detail');
-  if (managedRows && detailPanel) {
-    managedRows.addEventListener('click', event => {
-      const button = event.target.closest('.view-client-btn');
-      if (!button) return;
-      const row = button.closest('tr');
+  let currentClientRow = null;
+  const clientRecords = new WeakMap();
+  const today = '2026-12-30';
+  const getRecord = row => {
+    if (!clientRecords.has(row)) {
       const name = row.querySelector('td strong')?.textContent || 'Client';
-      const contact = row.querySelector('td small')?.textContent || 'No contact details';
-      const packageValue = row.querySelector('.row-package')?.selectedOptions[0]?.textContent || 'Not set';
-      const paymentValue = row.querySelector('.row-payment')?.value || 'Not set';
-      const statusValue = row.querySelector('.row-status')?.value || 'Not set';
-      document.getElementById('detail-client-name').textContent = name;
-      document.getElementById('detail-client-contact').textContent = contact;
-      document.getElementById('detail-package').textContent = packageValue;
-      document.getElementById('detail-payment').textContent = paymentValue;
-      document.getElementById('detail-status').textContent = statusValue;
-      document.getElementById('detail-payment-history').textContent = paymentValue + ' · Demo';
-      document.getElementById('detail-outstanding').textContent = statusValue === 'Awaiting documents' ? 'Documents are outstanding. Follow up with the client.' : statusValue === 'On hold' ? 'Account is on hold. Review the reason before proceeding.' : statusValue === 'Completed' ? 'Account marked completed. Check that all filing and payment tasks are closed.' : 'No specific follow-up is recorded in this demo file.';
-      document.getElementById('detail-note').value = '';
-      detailPanel.classList.remove('hidden');
-      detailPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
-    });
-    closeDetail?.addEventListener('click', () => detailPanel.classList.add('hidden'));
+      const contactText = row.querySelector('td small')?.textContent || '';
+      const split = contactText.split(' · ');
+      const packageValue = row.querySelector('.row-package')?.value || 'basic';
+      const paymentValue = row.querySelector('.row-payment')?.value || 'Unpaid';
+      const statusValue = row.querySelector('.row-status')?.value || 'Active';
+      clientRecords.set(row, {
+        name, email: split[0] || '', phone: split.slice(1).join(' · ') || '',
+        documents: [{name:'Income records',status:'Received'},{name:'Expense evidence',status:'Received'},{name:'Bank summary',status:'Requested'}],
+        transactions: [{description:'Sample driving income',type:'income',category:'Driving income',date:today,amount:18450},{description:'Sample business costs',type:'expense',category:'Business expenses',date:today,amount:4280}],
+        payments: paymentValue === 'Paid' ? [{amount:packageValue==='basic'?80:160,date:today,reference:'Sample payment'}] : [],
+        notes: [], paymentStatus:paymentValue, packageValue, statusValue
+      });
+    }
+    return clientRecords.get(row);
+  };
+  const fmtMoney = value => '£' + Number(value).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fmtDate = value => value ? new Date(value+'T12:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+  const safeCell = (row, value, className) => { const td=document.createElement('td'); if(className)td.className=className; td.textContent=value; row.appendChild(td); return td; };
+  function renderClientFile(row) {
+    const data=getRecord(row); currentClientRow=row;
+    const packageValue=row.querySelector('.row-package')?.value || data.packageValue;
+    const paymentValue=row.querySelector('.row-payment')?.value || data.paymentStatus;
+    const statusValue=row.querySelector('.row-status')?.value || data.statusValue;
+    data.packageValue=packageValue; data.paymentStatus=paymentValue; data.statusValue=statusValue;
+    document.getElementById('detail-client-name').textContent=data.name;
+    document.getElementById('detail-client-contact').textContent=[data.email,data.phone].filter(Boolean).join(' · ');
+    document.getElementById('detail-contact-display').textContent=[data.email,data.phone].filter(Boolean).join(' · ');
+    document.getElementById('detail-package').textContent=packageValue==='basic'?'Self Assessment · Basic':'MTD / Full';
+    document.getElementById('detail-payment').textContent=paymentValue;
+    document.getElementById('detail-status').textContent=statusValue;
+    document.getElementById('detail-payment-history').textContent=paymentValue+' · Demo';
+    document.getElementById('detail-outstanding').textContent=statusValue==='Awaiting documents'?'Documents are outstanding. Follow up with the client.':statusValue==='On hold'?'Account is on hold. Review the reason before proceeding.':statusValue==='Completed'?'Account marked completed. Check that all filing and payment tasks are closed.':'Review the document checklist for any outstanding items.';
+    const docList=document.getElementById('detail-document-list'); docList.replaceChildren();
+    data.documents.forEach(doc=>{const li=document.createElement('li');const name=document.createElement('span');name.textContent=doc.name;const select=document.createElement('select');select.className='detail-doc-status';['Requested','Received','Not required'].forEach(v=>{const o=document.createElement('option');o.textContent=v;select.appendChild(o)});select.value=doc.status;select.addEventListener('change',()=>{doc.status=select.value;});li.append(name,select);docList.appendChild(li)});
+    const txRows=document.getElementById('detail-transaction-rows');txRows.replaceChildren();
+    let inc=0,exp=0;data.transactions.forEach(tx=>{if(tx.type==='income')inc+=tx.amount;else exp+=tx.amount;const tr=document.createElement('tr');safeCell(tr,tx.description);safeCell(tr,tx.type==='income'?'Income':'Expense');safeCell(tr,fmtDate(tx.date));safeCell(tr,(tx.type==='income'?'+':'−')+fmtMoney(tx.amount),'right '+(tx.type==='income'?'positive':''));txRows.appendChild(tr)});
+    document.getElementById('detail-total-income').textContent=fmtMoney(inc);document.getElementById('detail-total-expenses').textContent=fmtMoney(exp);document.getElementById('detail-total-profit').textContent=fmtMoney(inc-exp);
+    const payList=document.getElementById('detail-payment-list');payList.replaceChildren();let paid=0;data.payments.forEach(pay=>{paid+=pay.amount;const li=document.createElement('li');const label=document.createElement('span');label.textContent=fmtDate(pay.date)+' · '+(pay.reference||'Payment');const amount=document.createElement('strong');amount.textContent=fmtMoney(pay.amount);li.append(label,amount);payList.appendChild(li)});if(!data.payments.length){const li=document.createElement('li');li.textContent='No payments recorded yet.';payList.appendChild(li)}document.getElementById('detail-paid-total').textContent=fmtMoney(paid);
+    const notes=document.getElementById('detail-notes-list');notes.replaceChildren();if(!data.notes.length){const p=document.createElement('p');p.className='muted';p.textContent='No notes added yet.';notes.appendChild(p)}else data.notes.forEach(note=>{const p=document.createElement('p');p.className='saved-note';const time=document.createElement('strong');time.textContent=fmtDate(note.date)+' · ';p.append(time,document.createTextNode(note.text));notes.appendChild(p)});
+    document.getElementById('detail-contact-form').classList.add('hidden');document.getElementById('detail-note').value='';detailPanel.classList.remove('hidden');detailPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  if(managedRows&&detailPanel){
+    managedRows.addEventListener('click',event=>{const button=event.target.closest('.view-client-btn');if(button)renderClientFile(button.closest('tr'))});
+    managedRows.addEventListener('change',event=>{const row=event.target.closest('tr');if(!row)return;const d=getRecord(row);if(event.target.classList.contains('row-package'))d.packageValue=event.target.value;if(event.target.classList.contains('row-payment'))d.paymentStatus=event.target.value;if(event.target.classList.contains('row-status'))d.statusValue=event.target.value;if(row===currentClientRow)renderClientFile(row)});
+    closeDetail?.addEventListener('click',()=>detailPanel.classList.add('hidden'));
+    document.getElementById('edit-client-contact').addEventListener('click',()=>{const d=getRecord(currentClientRow);document.getElementById('detail-edit-name').value=d.name;document.getElementById('detail-edit-email').value=d.email;document.getElementById('detail-edit-phone').value=d.phone;document.getElementById('detail-contact-form').classList.remove('hidden')});
+    document.getElementById('cancel-contact-edit').addEventListener('click',()=>document.getElementById('detail-contact-form').classList.add('hidden'));
+    document.getElementById('detail-contact-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const d=getRecord(currentClientRow);d.name=document.getElementById('detail-edit-name').value.trim();d.email=document.getElementById('detail-edit-email').value.trim();d.phone=document.getElementById('detail-edit-phone').value.trim();currentClientRow.querySelector('td strong').textContent=d.name;currentClientRow.querySelector('td small').textContent=[d.email,d.phone].join(' · ');document.getElementById('detail-contact-form').classList.add('hidden');renderClientFile(currentClientRow)});
+    document.getElementById('add-document-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const input=document.getElementById('new-document-name');const name=input.value.trim();if(!name)return;getRecord(currentClientRow).documents.push({name,status:'Requested'});input.value='';renderClientFile(currentClientRow)});
+    document.getElementById('detail-transaction-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const d=getRecord(currentClientRow);const type=document.getElementById('detail-entry-type').value;const description=document.getElementById('detail-entry-description').value.trim();const category=document.getElementById('detail-entry-category').value.trim();const date=document.getElementById('detail-entry-date').value;const amount=Number(document.getElementById('detail-entry-amount').value);if(!description||!category||!date||!Number.isFinite(amount)||amount<=0)return;d.transactions.push({type,description,category,date,amount});e.target.reset();document.getElementById('detail-entry-date').value=today;renderClientFile(currentClientRow)});
+    document.getElementById('detail-payment-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const amount=Number(document.getElementById('detail-payment-amount').value);const date=document.getElementById('detail-payment-date').value;const reference=document.getElementById('detail-payment-reference').value.trim();if(!Number.isFinite(amount)||amount<=0||!date)return;getRecord(currentClientRow).payments.push({amount,date,reference});e.target.reset();document.getElementById('detail-payment-date').value=today;renderClientFile(currentClientRow)});
+    document.getElementById('detail-note-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const input=document.getElementById('detail-note');const text=input.value.trim();if(!text)return;getRecord(currentClientRow).notes.push({text,date:today});renderClientFile(currentClientRow)});
   }
 
 });
