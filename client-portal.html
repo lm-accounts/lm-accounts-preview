@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#34383d">
+  <title>Client Portal Preview | LM Accounts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="client-portal.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="assets/lm-accounts-logo.webp" alt="LM Accounts logo"><span><b>LM ACCOUNTS</b><small>MAKING TAX SIMPLE</small></span></a>
+  <div class="top-actions"><span class="preview-pill">PREVIEW DEMO</span><a href="index.html" class="back-link">Back to website</a></div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <div><p class="eyebrow">LM ACCOUNTS · CLIENT AREA</p><h1>Your finances,<br><em>in one place.</em></h1><p class="lead">A clearer way to keep your income, expenses and tax documents organised.</p></div>
+    <div class="intro-mark"><span>LM</span><small>CLIENT PORTAL</small></div>
+  </section>
+
+  <aside class="demo-warning" role="note">
+    <span class="warning-icon">i</span>
+    <div><strong>Demonstration only — not a secure client account.</strong><p>This preview uses fictional sample information. Do not enter real personal, tax, bank or client data. Login, document storage and OneDrive connection are not active.</p></div>
+  </aside>
+
+  <section class="portal-card">
+    <div class="portal-head">
+      <div><p class="eyebrow">PORTAL WALKTHROUGH</p><h2>Choose a preview</h2><p class="muted">Switch between the client experience and the LM Accounts admin view.</p></div>
+      <div class="mode-switch" role="group" aria-label="Portal preview mode">
+        <button class="mode-btn active" data-mode="client" type="button">Client view</button>
+        <button class="mode-btn" data-mode="admin" type="button">Admin view</button>
+      </div>
+    </div>
+
+    <section id="client-view" class="view-panel">
+      <div class="welcome-row">
+        <div class="avatar">AD</div><div class="welcome-copy"><p class="muted small">CLIENT DASHBOARD · SAMPLE ACCOUNT</p><h2>Welcome back, Alex</h2><p class="muted">Your sample records for the 2026/27 tax year.</p></div>
+        <span class="status-chip">Demo client</span>
+      </div>
+      <div class="stat-grid">
+        <article class="stat"><span>Total income</span><strong>£18,450</strong><small>Sample figures</small></article>
+        <article class="stat"><span>Business expenses</span><strong>£4,280</strong><small>Sample figures</small></article>
+        <article class="stat"><span>Estimated profit</span><strong>£14,170</strong><small>Before tax adjustments</small></article>
+        <article class="stat"><span>Records complete</span><strong>78%</strong><small>Illustrative progress</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-title"><div><p class="eyebrow">RECORD KEEPING</p><h3>Income and expenses</h3></div><span class="tag">2026/27</span></div>
+          <div class="bar-summary"><div><span>Income</span><strong>£18,450</strong></div><div class="bar-track"><span class="income-bar"></span></div><div><span>Expenses</span><strong>£4,280</strong></div><div class="bar-track"><span class="expense-bar"></span></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Recent entry</th><th>Category</th><th>Date</th><th class="right">Amount</th></tr></thead><tbody>
+            <tr><td>Driving platform payout</td><td>Income</td><td>18 Dec 2026</td><td class="right positive">+£620</td></tr>
+            <tr><td>Fuel</td><td>Expense</td><td>17 Dec 2026</td><td class="right">−£74</td></tr>
+            <tr><td>Delivery earnings</td><td>Income</td><td>15 Dec 2026</td><td class="right positive">+£285</td></tr>
+          </tbody></table></div>
+          <p class="footnote">Example entries only. Final tax treatment depends on the records and circumstances reviewed by LM Accounts.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><div><p class="eyebrow">YOUR DOCUMENTS</p><h3>Document checklist</h3></div><span class="tag">2 of 3</span></div>
+          <ul class="doc-list">
+            <li><span class="doc-icon">✓</span><div><strong>Income records</strong><small>Sample file received</small></div><span class="doc-state done">Received</span></li>
+            <li><span class="doc-icon">✓</span><div><strong>Expense receipts</strong><small>Sample file received</small></div><span class="doc-state done">Received</span></li>
+            <li><span class="doc-icon pending">!</span><div><strong>Bank summary</strong><small>Still required in this demo</small></div><span class="doc-state waiting">Needed</span></li>
+          </ul>
+          <button class="outline-btn" id="upload-demo" type="button">＋ Upload a document</button>
+          <p class="footnote">Uploads are disabled in this demonstration.</p>
+        </article>
+      </div>
+      <article class="panel next-panel">
+        <div><p class="eyebrow">NEXT STEP</p><h3>Keep your records up to date</h3><p class="muted">Your accountant can review your records and let you know if anything else is needed.</p></div>
+        <a class="dark-btn" href="https://wa.me/447763501595?text=Hello%20LM%20Accounts%2C%20I%20have%20a%20question%20about%20my%20client%20portal." target="_blank" rel="noopener">Contact LM Accounts ↗</a>
+      </article>
+    </section>
+
+    <section id="admin-view" class="view-panel hidden">
+      <div class="welcome-row admin-welcome"><div class="avatar admin-avatar">LM</div><div class="welcome-copy"><p class="muted small">ADMIN DASHBOARD · SAMPLE DATA</p><h2>Client overview</h2><p class="muted">A single place to monitor client records and follow-ups.</p></div><span class="status-chip">Demo admin</span></div>
+      <div class="stat-grid admin-stats">
+        <article class="stat"><span>Active clients</span><strong>24</strong><small>Fictional demo count</small></article>
+        <article class="stat"><span>Awaiting documents</span><strong>7</strong><small>Illustrative queue</small></article>
+        <article class="stat"><span>Ready for review</span><strong>5</strong><small>Illustrative queue</small></article>
+        <article class="stat"><span>MTD tracking</span><strong>12</strong><small>Illustrative count</small></article>
+      </div>
+      <article class="panel">
+        <div class="panel-title"><div><p class="eyebrow">CLIENT MANAGEMENT</p><h3>Recent client activity</h3></div><span class="tag">Sample clients</span></div>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Service</th><th>Progress</th><th>Outstanding</th><th>Status</th></tr></thead><tbody>
+          <tr><td><strong>Alex Driver</strong><small>Sample account</small></td><td>Self Assessment</td><td>78%</td><td>Bank summary</td><td><span class="mini-status amber">Waiting</span></td></tr>
+          <tr><td><strong>Sam Courier</strong><small>Sample account</small></td><td>MTD</td><td>100%</td><td>Nothing</td><td><span class="mini-status green">Ready to review</span></td></tr>
+          <tr><td><strong>Jordan Miles</strong><small>Sample account</small></td><td>Self Assessment + MTD</td><td>42%</td><td>Income records</td><td><span class="mini-status amber">Follow up</span></td></tr>
+        </tbody></table></div>
+      </article>
+      <div class="content-grid admin-bottom">
+        <article class="panel"><p class="eyebrow">WORK QUEUE</p><h3>Tasks needing attention</h3><ul class="task-list"><li><span class="task-dot amber-dot"></span><div><strong>7 clients</strong><small>Have documents outstanding</small></div></li><li><span class="task-dot green-dot"></span><div><strong>5 client files</strong><small>Ready for accountant review</small></div></li><li><span class="task-dot blue-dot"></span><div><strong>3 follow-ups</strong><small>Need a client response</small></div></li></ul></article>
+        <article class="panel"><p class="eyebrow">WORKBOOK APPROACH</p><h3>Separate client records</h3><p class="muted">The intended workflow is one controlled workbook per client, with shared updates through OneDrive. This preview does not connect to OneDrive or any live workbook.</p><span class="tag">Integration planned</span></article>
+      </div>
+    </section>
+  </section>
+  <footer><span>© LM Accounts · Making Tax Simple</span><a href="index.html">Return to main website</a></footer>
+</main>
+<script src="client-portal.js"></script>
+</body>
+</html>

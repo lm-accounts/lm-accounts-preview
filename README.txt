@@ -14,3 +14,11 @@ PUBLISH TO THE PREVIEW REPOSITORY ONLY
 Do not upload this package to the official lm-accounts.github.io repository until the preview has been approved.
 
 Tax FAQ answers provide general information only. Check current HMRC guidance for individual circumstances.
+
+
+CLIENT PORTAL PREVIEW
+- Open client-portal.html to view the non-production portal prototype.
+- Client and admin views use fictional sample data only.
+- Authentication, database, document upload/storage and OneDrive integration are not implemented.
+- Do not enter or upload real client or financial information.
+- Keep this prototype in the preview repository only until secure backend design and testing are complete.
