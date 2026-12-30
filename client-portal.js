@@ -129,11 +129,40 @@ document.addEventListener('DOMContentLoaded', () => {
       const statusSelect = document.createElement('select'); statusSelect.className = 'row-status';
       ['Active','Awaiting documents','On hold','Completed'].forEach(value => { const option=document.createElement('option'); option.textContent=value; statusSelect.appendChild(option); });
       statusSelect.value=status; statusCell.appendChild(statusSelect);
-      tr.append(contact, packageCell, paymentCell, statusCell);
+      const actionCell = document.createElement('td');
+      const viewButton = document.createElement('button'); viewButton.type='button'; viewButton.className='text-btn view-client-btn'; viewButton.textContent='View file'; actionCell.appendChild(viewButton);
+      tr.append(contact, packageCell, paymentCell, statusCell, actionCell);
       managedRows.prepend(tr);
       clientForm.reset(); clientForm.classList.add('hidden');
       window.alert('Demo client added to this page only. The record has not been saved to a secure client database.');
     });
+  }
+
+  // Individual client file preview. All displayed records are fictional demo data.
+  const detailPanel = document.getElementById('client-detail-panel');
+  const closeDetail = document.getElementById('close-client-detail');
+  if (managedRows && detailPanel) {
+    managedRows.addEventListener('click', event => {
+      const button = event.target.closest('.view-client-btn');
+      if (!button) return;
+      const row = button.closest('tr');
+      const name = row.querySelector('td strong')?.textContent || 'Client';
+      const contact = row.querySelector('td small')?.textContent || 'No contact details';
+      const packageValue = row.querySelector('.row-package')?.selectedOptions[0]?.textContent || 'Not set';
+      const paymentValue = row.querySelector('.row-payment')?.value || 'Not set';
+      const statusValue = row.querySelector('.row-status')?.value || 'Not set';
+      document.getElementById('detail-client-name').textContent = name;
+      document.getElementById('detail-client-contact').textContent = contact;
+      document.getElementById('detail-package').textContent = packageValue;
+      document.getElementById('detail-payment').textContent = paymentValue;
+      document.getElementById('detail-status').textContent = statusValue;
+      document.getElementById('detail-payment-history').textContent = paymentValue + ' · Demo';
+      document.getElementById('detail-outstanding').textContent = statusValue === 'Awaiting documents' ? 'Documents are outstanding. Follow up with the client.' : statusValue === 'On hold' ? 'Account is on hold. Review the reason before proceeding.' : statusValue === 'Completed' ? 'Account marked completed. Check that all filing and payment tasks are closed.' : 'No specific follow-up is recorded in this demo file.';
+      document.getElementById('detail-note').value = '';
+      detailPanel.classList.remove('hidden');
+      detailPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    closeDetail?.addEventListener('click', () => detailPanel.classList.add('hidden'));
   }
 
 });

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="client-portal.css?v=6">
+  <link rel="stylesheet" href="client-portal.css?v=7">
 </head>
 <body>
 <header class="topbar">
@@ -134,12 +134,22 @@
           <div class="form-actions"><button class="dark-btn" type="submit">Add demo client</button><button class="text-btn" type="button" id="cancel-client-form">Cancel</button></div>
           <p class="footnote">Demo only: details stay in this browser page and are not saved or sent anywhere. Use fictional information only.</p>
         </form>
-        <div class="table-wrap"><table class="managed-clients-table"><thead><tr><th>Client / contact</th><th>Package & access</th><th>Payment</th><th>Account status</th></tr></thead><tbody id="managed-client-rows">
-          <tr><td><strong>Alex Driver</strong><small>alex.demo@example.com · 07700 900101</small></td><td><select class="row-package"><option value="basic" selected>Self Assessment · Basic</option><option value="full">MTD / Full</option></select></td><td><select class="row-payment"><option selected>Paid</option><option>Unpaid</option><option>Part-paid</option><option>Refunded</option></select></td><td><select class="row-status"><option selected>Awaiting documents</option><option>Active</option><option>On hold</option><option>Completed</option></select></td></tr>
-          <tr><td><strong>Sam Courier</strong><small>sam.demo@example.com · 07700 900102</small></td><td><select class="row-package"><option value="basic">Self Assessment · Basic</option><option value="full" selected>MTD / Full</option></select></td><td><select class="row-payment"><option selected>Paid</option><option>Unpaid</option><option>Part-paid</option><option>Refunded</option></select></td><td><select class="row-status"><option>Awaiting documents</option><option selected>Active</option><option>On hold</option><option>Completed</option></select></td></tr>
-          <tr><td><strong>Jordan Miles</strong><small>jordan.demo@example.com · 07700 900103</small></td><td><select class="row-package"><option value="basic">Self Assessment · Basic</option><option value="full" selected>MTD / Full</option></select></td><td><select class="row-payment"><option>Paid</option><option selected>Part-paid</option><option>Unpaid</option><option>Refunded</option></select></td><td><select class="row-status"><option>Awaiting documents</option><option>Active</option><option selected>On hold</option><option>Completed</option></select></td></tr>
+        <div class="table-wrap"><table class="managed-clients-table"><thead><tr><th>Client / contact</th><th>Package & access</th><th>Payment</th><th>Account status</th><th>Client file</th></tr></thead><tbody id="managed-client-rows">
+          <tr><td><strong>Alex Driver</strong><small>alex.demo@example.com · 07700 900101</small></td><td><select class="row-package"><option value="basic" selected>Self Assessment · Basic</option><option value="full">MTD / Full</option></select></td><td><select class="row-payment"><option selected>Paid</option><option>Unpaid</option><option>Part-paid</option><option>Refunded</option></select></td><td><select class="row-status"><option selected>Awaiting documents</option><option>Active</option><option>On hold</option><option>Completed</option></select></td><td><button type="button" class="text-btn view-client-btn">View file</button></td></tr>
+          <tr><td><strong>Sam Courier</strong><small>sam.demo@example.com · 07700 900102</small></td><td><select class="row-package"><option value="basic">Self Assessment · Basic</option><option value="full" selected>MTD / Full</option></select></td><td><select class="row-payment"><option selected>Paid</option><option>Unpaid</option><option>Part-paid</option><option>Refunded</option></select></td><td><select class="row-status"><option>Awaiting documents</option><option selected>Active</option><option>On hold</option><option>Completed</option></select></td><td><button type="button" class="text-btn view-client-btn">View file</button></td></tr>
+          <tr><td><strong>Jordan Miles</strong><small>jordan.demo@example.com · 07700 900103</small></td><td><select class="row-package"><option value="basic">Self Assessment · Basic</option><option value="full" selected>MTD / Full</option></select></td><td><select class="row-payment"><option>Paid</option><option selected>Part-paid</option><option>Unpaid</option><option>Refunded</option></select></td><td><select class="row-status"><option>Awaiting documents</option><option>Active</option><option selected>On hold</option><option>Completed</option></select></td><td><button type="button" class="text-btn view-client-btn">View file</button></td></tr>
         </tbody></table></div>
       </article>
+      <section id="client-detail-panel" class="client-detail-panel hidden" aria-live="polite">
+        <div class="client-detail-heading"><div><p class="eyebrow">CLIENT FILE</p><h3 id="detail-client-name">Client details</h3><p class="muted" id="detail-client-contact"></p></div><button type="button" class="text-btn" id="close-client-detail">Close ×</button></div>
+        <div class="client-detail-grid">
+          <article class="detail-card"><h4>Account overview</h4><dl><div><dt>Service package</dt><dd id="detail-package">—</dd></div><div><dt>Payment status</dt><dd id="detail-payment">—</dd></div><div><dt>Account status</dt><dd id="detail-status">—</dd></div><div><dt>Tax year</dt><dd>2026/27</dd></div></dl></article>
+          <article class="detail-card"><h4>Documents</h4><ul class="detail-list"><li><span>Income records</span><strong class="mini-status green">Received</strong></li><li><span>Expense evidence</span><strong class="mini-status green">Received</strong></li><li><span>Bank summary</span><strong class="mini-status amber">Requested</strong></li></ul></article>
+          <article class="detail-card"><h4>Income and expenses</h4><p class="muted">Transaction summary for this demo client.</p><div class="detail-number-row"><span>Total income</span><strong>£18,450.00</strong></div><div class="detail-number-row"><span>Business expenses</span><strong>£4,280.00</strong></div><div class="detail-number-row"><span>Estimated profit</span><strong>£14,170.00</strong></div></article>
+          <article class="detail-card"><h4>Payment history</h4><ul class="detail-list"><li><span>Service fee</span><strong>£80.00</strong></li><li><span>Payment record</span><strong id="detail-payment-history">Paid · Demo</strong></li><li><span>Last updated</span><strong>30 Dec 2026</strong></li></ul></article>
+          <article class="detail-card detail-wide"><h4>Outstanding requests and notes</h4><p id="detail-outstanding">Bank summary requested. Follow up with the client if it has not been supplied.</p><label class="detail-note-label">Internal demo note<textarea id="detail-note" rows="2" placeholder="Add a note for this demo client..."></textarea></label><p class="footnote">Demo only: this client file is not stored securely and must not contain real client information.</p></article>
+        </div>
+      </section>
       <article class="panel">
         <div class="panel-title"><div><p class="eyebrow">CLIENT MANAGEMENT</p><h3>Recent client activity</h3></div><span class="tag">Sample clients</span></div>
         <div class="table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Service</th><th>Portal access</th><th>Progress</th><th>Outstanding</th><th>Status</th></tr></thead><tbody>
@@ -156,6 +166,6 @@
   </section>
   <footer><span>© LM Accounts · Making Tax Simple</span><a href="index.html">Return to main website</a></footer>
 </main>
-<script src="client-portal.js?v=6" defer></script>
+<script src="client-portal.js?v=7" defer></script>
 </body>
 </html>

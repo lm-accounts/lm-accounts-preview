@@ -50,3 +50,9 @@ CLIENT PORTAL PROTOTYPE V6 - ADMIN CLIENT MANAGEMENT
 - Admin can add fictional demo clients with name, email, phone, service package, payment status and account status.
 - Existing sample clients have editable package, payment and account-status dropdowns.
 - All changes are temporary in the browser page only. No database, login, secure access control, payment processing or document storage is connected.
+
+CLIENT PORTAL PROTOTYPE V7 - INDIVIDUAL CLIENT FILE
+- Added a View file action for each client in the Manage Clients table.
+- The client file preview shows contact details, current package, payment status, account status, sample document checklist, illustrative income/expense summary, payment history and follow-up notes.
+- New clients added in the demo also receive a View file action.
+- All information is fictional and temporary; no secure database, storage, authentication or real document handling is connected.
