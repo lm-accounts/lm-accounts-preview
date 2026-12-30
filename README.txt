@@ -64,3 +64,4 @@ CLIENT PORTAL PROTOTYPE V8 - INTERACTIVE CLIENT FILES
 - Payments can be recorded with amount, date and reference; payment history and recorded total update.
 - Internal notes can be added with a date and displayed in the selected client file.
 - These records are held only in page memory and reset when the page is refreshed. No secure database, authentication, storage, file upload backend or live client access is connected. Use fictional data only.
+\nCLIENT PORTAL PROTOTYPE V9 - CLIENT FILE OPENING FIX\n- Fixed the missing payment-history summary element that caused the client file JavaScript to stop.\n- Added a defensive check for that element and refreshed portal asset cache versions.\n- Retains the full Version 8 portal and all existing features.\n

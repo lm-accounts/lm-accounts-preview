@@ -177,7 +177,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('detail-package').textContent=packageValue==='basic'?'Self Assessment · Basic':'MTD / Full';
     document.getElementById('detail-payment').textContent=paymentValue;
     document.getElementById('detail-status').textContent=statusValue;
-    document.getElementById('detail-payment-history').textContent=paymentValue+' · Demo';
+    const paymentHistorySummary = document.getElementById('detail-payment-history');
+    if (paymentHistorySummary) paymentHistorySummary.textContent=paymentValue+' · Demo';
     document.getElementById('detail-outstanding').textContent=statusValue==='Awaiting documents'?'Documents are outstanding. Follow up with the client.':statusValue==='On hold'?'Account is on hold. Review the reason before proceeding.':statusValue==='Completed'?'Account marked completed. Check that all filing and payment tasks are closed.':'Review the document checklist for any outstanding items.';
     const docList=document.getElementById('detail-document-list'); docList.replaceChildren();
     data.documents.forEach(doc=>{const li=document.createElement('li');const name=document.createElement('span');name.textContent=doc.name;const select=document.createElement('select');select.className='detail-doc-status';['Requested','Received','Not required'].forEach(v=>{const o=document.createElement('option');o.textContent=v;select.appendChild(o)});select.value=doc.status;select.addEventListener('change',()=>{doc.status=select.value;});li.append(name,select);docList.appendChild(li)});
