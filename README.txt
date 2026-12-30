@@ -44,3 +44,9 @@ CLIENT PORTAL PROTOTYPE V5 - ACCESS SWITCH LOAD FIX
 - Cache-busted client-portal.css and client-portal.js references with v=5.
 - Client portal script now initializes after DOMContentLoaded and access buttons expose aria-pressed state.
 - Upload the complete package contents to the preview repository, replacing existing files, then hard-refresh the portal (Ctrl+F5).
+
+CLIENT PORTAL PROTOTYPE V6 - ADMIN CLIENT MANAGEMENT
+- Added a Manage Clients area to the admin preview.
+- Admin can add fictional demo clients with name, email, phone, service package, payment status and account status.
+- Existing sample clients have editable package, payment and account-status dropdowns.
+- All changes are temporary in the browser page only. No database, login, secure access control, payment processing or document storage is connected.

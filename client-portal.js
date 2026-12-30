@@ -89,4 +89,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     window.alert('File selected for this preview only. It has not been uploaded or stored. Do not select real client documents.');
   });
+  // Admin client-management demo: rows and edits exist only for this page session.
+  const clientForm = document.getElementById('client-form');
+  const clientFormToggle = document.getElementById('toggle-client-form');
+  const clientFormCancel = document.getElementById('cancel-client-form');
+  const managedRows = document.getElementById('managed-client-rows');
+  if (clientForm && clientFormToggle && managedRows) {
+    clientFormToggle.addEventListener('click', () => {
+      clientForm.classList.toggle('hidden');
+      if (!clientForm.classList.contains('hidden')) document.getElementById('client-name').focus();
+    });
+    clientFormCancel.addEventListener('click', () => {
+      clientForm.reset();
+      clientForm.classList.add('hidden');
+    });
+    clientForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const pack = document.getElementById('client-package').value;
+      const payment = document.getElementById('client-payment').value;
+      const status = document.getElementById('client-status').value;
+      if (!name || !email || !phone) return;
+      const tr = document.createElement('tr');
+      const contact = document.createElement('td');
+      const strong = document.createElement('strong'); strong.textContent = name;
+      const small = document.createElement('small'); small.textContent = email + ' · ' + phone;
+      contact.append(strong, small);
+      const packageCell = document.createElement('td');
+      const packageSelect = document.createElement('select'); packageSelect.className = 'row-package';
+      packageSelect.innerHTML = '<option value="basic">Self Assessment · Basic</option><option value="full">MTD / Full</option>';
+      packageSelect.value = pack; packageCell.appendChild(packageSelect);
+      const paymentCell = document.createElement('td');
+      const paymentSelect = document.createElement('select'); paymentSelect.className = 'row-payment';
+      ['Paid','Unpaid','Part-paid','Refunded'].forEach(value => { const option=document.createElement('option'); option.textContent=value; paymentSelect.appendChild(option); });
+      paymentSelect.value=payment; paymentCell.appendChild(paymentSelect);
+      const statusCell = document.createElement('td');
+      const statusSelect = document.createElement('select'); statusSelect.className = 'row-status';
+      ['Active','Awaiting documents','On hold','Completed'].forEach(value => { const option=document.createElement('option'); option.textContent=value; statusSelect.appendChild(option); });
+      statusSelect.value=status; statusCell.appendChild(statusSelect);
+      tr.append(contact, packageCell, paymentCell, statusCell);
+      managedRows.prepend(tr);
+      clientForm.reset(); clientForm.classList.add('hidden');
+      window.alert('Demo client added to this page only. The record has not been saved to a secure client database.');
+    });
+  }
+
 });
