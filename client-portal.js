@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const statusValue = row.querySelector('.row-status')?.value || 'Active';
       clientRecords.set(row, {
         name, email: split[0] || '', phone: split.slice(1).join(' · ') || '',
-        documents: [{name:'Income records',status:'Received'},{name:'Expense evidence',status:'Received'},{name:'Bank summary',status:'Requested'}], uploadedFiles: [],
+        documents: [{name:'Income records',status:'Received'},{name:'Expense evidence',status:'Received'},{name:'Bank summary',status:'Requested'}],
         transactions: [{description:'Sample driving income',type:'income',category:'Driving income',date:today,amount:18450},{description:'Sample business costs',type:'expense',category:'Business expenses',date:today,amount:4280}],
         payments: paymentValue === 'Paid' ? [{amount:packageValue==='basic'?80:160,date:today,reference:'Sample payment'}] : [],
         notes: [], paymentStatus:paymentValue, packageValue, statusValue
@@ -181,24 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (paymentHistorySummary) paymentHistorySummary.textContent=paymentValue+' · Demo';
     document.getElementById('detail-outstanding').textContent=statusValue==='Awaiting documents'?'Documents are outstanding. Follow up with the client.':statusValue==='On hold'?'Account is on hold. Review the reason before proceeding.':statusValue==='Completed'?'Account marked completed. Check that all filing and payment tasks are closed.':'Review the document checklist for any outstanding items.';
     const docList=document.getElementById('detail-document-list'); docList.replaceChildren();
-    data.documents.forEach(doc=>{const li=document.createElement('li');const name=document.createElement('span');name.textContent=doc.name;const select=document.createElement('select');select.className='detail-doc-status';['Requested','Received','Not required'].forEach(v=>{const o=document.createElement('option');o.textContent=v;select.appendChild(o)});select.value=doc.status;select.addEventListener('change',()=>{doc.status=select.value;});li.append(name,select);docList.appendChild(li)});
-
-    const uploadedRows=document.getElementById('client-uploaded-doc-rows');
-    const uploadedCount=document.getElementById('uploaded-doc-count');
-    if(uploadedRows){
-      uploadedRows.replaceChildren();
-      if(!data.uploadedFiles.length){const empty=document.createElement('tr');const cell=document.createElement('td');cell.colSpan=5;cell.className='muted';cell.textContent='No documents added to this demo client.';empty.appendChild(cell);uploadedRows.appendChild(empty)}
-      data.uploadedFiles.forEach((fileRecord,index)=>{
-        const tr=document.createElement('tr');
-        const fileCell=document.createElement('td');const fileName=document.createElement('strong');fileName.textContent=fileRecord.name;const fileSize=document.createElement('small');fileSize.textContent=(fileRecord.size/1024).toFixed(1)+' KB';fileCell.append(fileName,fileSize);
-        const categoryCell=document.createElement('td');categoryCell.textContent=fileRecord.category;
-        const statusCell=document.createElement('td');const statusSelect=document.createElement('select');statusSelect.className='uploaded-review-status';['Awaiting review','Reviewed','Needs clarification'].forEach(value=>{const option=document.createElement('option');option.textContent=value;statusSelect.appendChild(option)});statusSelect.value=fileRecord.reviewStatus;statusSelect.addEventListener('change',()=>{fileRecord.reviewStatus=statusSelect.value});statusCell.appendChild(statusSelect);
-        const noteCell=document.createElement('td');const noteInput=document.createElement('input');noteInput.className='uploaded-doc-note';noteInput.maxLength=160;noteInput.placeholder='Add note…';noteInput.value=fileRecord.note||'';noteInput.addEventListener('change',()=>{fileRecord.note=noteInput.value.trim()});noteCell.appendChild(noteInput);
-        const actionCell=document.createElement('td');const view=document.createElement('button');view.type='button';view.className='text-btn uploaded-view-btn';view.textContent='View';view.addEventListener('click',()=>{if(fileRecord.url){const opened=window.open(fileRecord.url,'_blank','noopener');if(!opened){const link=document.createElement('a');link.href=fileRecord.url;link.download=fileRecord.name;link.click()}}});actionCell.appendChild(view);
-        tr.append(fileCell,categoryCell,statusCell,noteCell,actionCell);uploadedRows.appendChild(tr);
-      });
-      uploadedCount.textContent=data.uploadedFiles.length+' file'+(data.uploadedFiles.length===1?'':'s');
-    }
+    data.documents.forEach((doc,index)=>{const li=document.createElement('li');li.className='client-document-item';const info=document.createElement('div');info.className='client-document-info';const name=document.createElement('strong');name.textContent=doc.name;const meta=document.createElement('small');meta.textContent=(doc.category||'Other')+(doc.fileSize?' · '+(doc.fileSize/1024).toFixed(0)+' KB':' · Requested item');info.append(name,meta);const controls=document.createElement('div');controls.className='client-document-controls';const select=document.createElement('select');select.className='detail-doc-status';['Requested','Received','Reviewed','Needs clarification','Not required'].forEach(v=>{const o=document.createElement('option');o.textContent=v;select.appendChild(o)});select.value=doc.status;select.addEventListener('change',()=>{doc.status=select.value;});controls.appendChild(select);if(doc.url){const link=document.createElement('a');link.href=doc.url;link.target='_blank';link.rel='noopener';link.textContent='View file';link.className='document-view-link';controls.appendChild(link)}li.append(info,controls);docList.appendChild(li)});
     const txRows=document.getElementById('detail-transaction-rows');txRows.replaceChildren();
     let inc=0,exp=0;data.transactions.forEach(tx=>{if(tx.type==='income')inc+=tx.amount;else exp+=tx.amount;const tr=document.createElement('tr');safeCell(tr,tx.description);safeCell(tr,tx.type==='income'?'Income':'Expense');safeCell(tr,fmtDate(tx.date));safeCell(tr,(tx.type==='income'?'+':'−')+fmtMoney(tx.amount),'right '+(tx.type==='income'?'positive':''));txRows.appendChild(tr)});
     document.getElementById('detail-total-income').textContent=fmtMoney(inc);document.getElementById('detail-total-expenses').textContent=fmtMoney(exp);document.getElementById('detail-total-profit').textContent=fmtMoney(inc-exp);
@@ -213,22 +196,27 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('edit-client-contact').addEventListener('click',()=>{const d=getRecord(currentClientRow);document.getElementById('detail-edit-name').value=d.name;document.getElementById('detail-edit-email').value=d.email;document.getElementById('detail-edit-phone').value=d.phone;document.getElementById('detail-contact-form').classList.remove('hidden')});
     document.getElementById('cancel-contact-edit').addEventListener('click',()=>document.getElementById('detail-contact-form').classList.add('hidden'));
     document.getElementById('detail-contact-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const d=getRecord(currentClientRow);d.name=document.getElementById('detail-edit-name').value.trim();d.email=document.getElementById('detail-edit-email').value.trim();d.phone=document.getElementById('detail-edit-phone').value.trim();currentClientRow.querySelector('td strong').textContent=d.name;currentClientRow.querySelector('td small').textContent=[d.email,d.phone].join(' · ');document.getElementById('detail-contact-form').classList.add('hidden');renderClientFile(currentClientRow)});
-
-    document.getElementById('client-upload-form').addEventListener('submit',e=>{
-      e.preventDefault();
-      if(!currentClientRow)return;
-      const picker=document.getElementById('client-upload-file');
-      const file=picker.files&&picker.files[0];
-      if(!file){window.alert('Choose a file first.');return}
-      if(file.size>10*1024*1024){window.alert('Please choose a file smaller than 10 MB for this demo.');return}
-      const allowed=/\.(pdf|jpe?g|png|docx?|xlsx?|csv)$/i;
-      if(!allowed.test(file.name)){window.alert('This file type is not supported in the demo.');return}
-      const url=URL.createObjectURL(file);
-      getRecord(currentClientRow).uploadedFiles.push({name:file.name,size:file.size,type:file.type,category:document.getElementById('client-upload-category').value,reviewStatus:'Awaiting review',note:'',url});
-      e.target.reset();
+    document.getElementById('add-document-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const input=document.getElementById('new-document-name');const name=input.value.trim();if(!name)return;getRecord(currentClientRow).documents.push({name,status:'Requested'});input.value='';renderClientFile(currentClientRow)});
+    const documentPicker=document.getElementById('detail-document-files');
+    const addSelectedDocuments=document.getElementById('add-selected-documents');
+    addSelectedDocuments.addEventListener('click',()=>{
+      if(!currentClientRow){window.alert('Open a client file first.');return;}
+      const files=Array.from(documentPicker.files||[]);
+      if(!files.length){window.alert('Choose at least one file first.');return;}
+      const oversized=files.find(file=>file.size>10*1024*1024);
+      if(oversized){window.alert('Each demo file must be 10 MB or smaller.');return;}
+      const allowed=/\.(pdf|png|jpe?g|webp|docx?|xlsx?|csv)$/i;
+      if(files.some(file=>!allowed.test(file.name))){window.alert('Use PDF, image, Word, Excel or CSV files.');return;}
+      const category=document.getElementById('detail-document-category').value;
+      const data=getRecord(currentClientRow);
+      files.forEach(file=>{
+        const url=URL.createObjectURL(file);
+        data.documents.push({name:file.name,category,status:'Received',fileSize:file.size,url,localOnly:true});
+      });
+      documentPicker.value='';
+      document.getElementById('document-upload-feedback').textContent=files.length+' file(s) added to this demo client in this browser session only. They have not been uploaded to a secure server.';
       renderClientFile(currentClientRow);
     });
-    document.getElementById('add-document-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const input=document.getElementById('new-document-name');const name=input.value.trim();if(!name)return;getRecord(currentClientRow).documents.push({name,status:'Requested'});input.value='';renderClientFile(currentClientRow)});
     document.getElementById('detail-transaction-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const d=getRecord(currentClientRow);const type=document.getElementById('detail-entry-type').value;const description=document.getElementById('detail-entry-description').value.trim();const category=document.getElementById('detail-entry-category').value.trim();const date=document.getElementById('detail-entry-date').value;const amount=Number(document.getElementById('detail-entry-amount').value);if(!description||!category||!date||!Number.isFinite(amount)||amount<=0)return;d.transactions.push({type,description,category,date,amount});e.target.reset();document.getElementById('detail-entry-date').value=today;renderClientFile(currentClientRow)});
     document.getElementById('detail-payment-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const amount=Number(document.getElementById('detail-payment-amount').value);const date=document.getElementById('detail-payment-date').value;const reference=document.getElementById('detail-payment-reference').value.trim();if(!Number.isFinite(amount)||amount<=0||!date)return;getRecord(currentClientRow).payments.push({amount,date,reference});e.target.reset();document.getElementById('detail-payment-date').value=today;renderClientFile(currentClientRow)});
     document.getElementById('detail-note-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const input=document.getElementById('detail-note');const text=input.value.trim();if(!text)return;getRecord(currentClientRow).notes.push({text,date:today});renderClientFile(currentClientRow)});
