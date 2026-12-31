@@ -197,25 +197,57 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('cancel-contact-edit').addEventListener('click',()=>document.getElementById('detail-contact-form').classList.add('hidden'));
     document.getElementById('detail-contact-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const d=getRecord(currentClientRow);d.name=document.getElementById('detail-edit-name').value.trim();d.email=document.getElementById('detail-edit-email').value.trim();d.phone=document.getElementById('detail-edit-phone').value.trim();currentClientRow.querySelector('td strong').textContent=d.name;currentClientRow.querySelector('td small').textContent=[d.email,d.phone].join(' · ');document.getElementById('detail-contact-form').classList.add('hidden');renderClientFile(currentClientRow)});
     document.getElementById('add-document-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const input=document.getElementById('new-document-name');const name=input.value.trim();if(!name)return;getRecord(currentClientRow).documents.push({name,status:'Requested'});input.value='';renderClientFile(currentClientRow)});
-    const documentPicker=document.getElementById('detail-document-files');
-    const addSelectedDocuments=document.getElementById('add-selected-documents');
-    addSelectedDocuments.addEventListener('click',()=>{
-      if(!currentClientRow){window.alert('Open a client file first.');return;}
-      const files=Array.from(documentPicker.files||[]);
-      if(!files.length){window.alert('Choose at least one file first.');return;}
+    // Upload demo files through delegated handling so the action remains reliable
+    // when the client detail panel is opened, closed and rendered again.
+    document.addEventListener('click',event=>{
+      const addButton=event.target.closest('#add-selected-documents');
+      if(!addButton)return;
+      event.preventDefault();
+      const picker=document.getElementById('detail-document-files');
+      const feedback=document.getElementById('document-upload-feedback');
+      const files=Array.from(picker?.files||[]);
+      if(!currentClientRow){
+        feedback.textContent='Open a client file from Admin view before adding documents.';
+        feedback.classList.add('upload-error');
+        return;
+      }
+      if(!files.length){
+        feedback.textContent='No file selected. Choose one or more files first.';
+        feedback.classList.add('upload-error');
+        return;
+      }
       const oversized=files.find(file=>file.size>10*1024*1024);
-      if(oversized){window.alert('Each demo file must be 10 MB or smaller.');return;}
+      if(oversized){
+        feedback.textContent='File too large: '+oversized.name+'. Each file must be 10 MB or smaller.';
+        feedback.classList.add('upload-error');
+        return;
+      }
       const allowed=/\.(pdf|png|jpe?g|webp|docx?|xlsx?|csv)$/i;
-      if(files.some(file=>!allowed.test(file.name))){window.alert('Use PDF, image, Word, Excel or CSV files.');return;}
-      const category=document.getElementById('detail-document-category').value;
-      const data=getRecord(currentClientRow);
-      files.forEach(file=>{
-        const url=URL.createObjectURL(file);
-        data.documents.push({name:file.name,category,status:'Received',fileSize:file.size,url,localOnly:true});
-      });
-      documentPicker.value='';
-      document.getElementById('document-upload-feedback').textContent=files.length+' file(s) added to this demo client in this browser session only. They have not been uploaded to a secure server.';
-      renderClientFile(currentClientRow);
+      const unsupported=files.find(file=>!allowed.test(file.name));
+      if(unsupported){
+        feedback.textContent='Unsupported file type: '+unsupported.name+'. Use PDF, image, Word, Excel or CSV.';
+        feedback.classList.add('upload-error');
+        return;
+      }
+      try{
+        const category=document.getElementById('detail-document-category').value;
+        const data=getRecord(currentClientRow);
+        files.forEach(file=>{
+          const url=URL.createObjectURL(file);
+          data.documents.push({name:file.name,category,status:'Received',fileSize:file.size,url,localOnly:true});
+        });
+        const count=files.length;
+        picker.value='';
+        feedback.classList.remove('upload-error');
+        feedback.textContent='Success: '+count+' file(s) added to '+data.name+'. You can now see them in the document list and use View file. Files remain in this browser session only; they are not securely uploaded.';
+        renderClientFile(currentClientRow);
+        // renderClientFile rebuilds the detail content; restore visible confirmation.
+        const refreshedFeedback=document.getElementById('document-upload-feedback');
+        if(refreshedFeedback){refreshedFeedback.classList.remove('upload-error');refreshedFeedback.textContent='Success: '+count+' file(s) added to '+data.name+'. Files remain in this browser session only; they are not securely uploaded.';}
+      }catch(error){
+        feedback.classList.add('upload-error');
+        feedback.textContent='The file could not be added in this preview. Please try again.';
+      }
     });
     document.getElementById('detail-transaction-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const d=getRecord(currentClientRow);const type=document.getElementById('detail-entry-type').value;const description=document.getElementById('detail-entry-description').value.trim();const category=document.getElementById('detail-entry-category').value.trim();const date=document.getElementById('detail-entry-date').value;const amount=Number(document.getElementById('detail-entry-amount').value);if(!description||!category||!date||!Number.isFinite(amount)||amount<=0)return;d.transactions.push({type,description,category,date,amount});e.target.reset();document.getElementById('detail-entry-date').value=today;renderClientFile(currentClientRow)});
     document.getElementById('detail-payment-form').addEventListener('submit',e=>{e.preventDefault();if(!currentClientRow)return;const amount=Number(document.getElementById('detail-payment-amount').value);const date=document.getElementById('detail-payment-date').value;const reference=document.getElementById('detail-payment-reference').value.trim();if(!Number.isFinite(amount)||amount<=0||!date)return;getRecord(currentClientRow).payments.push({amount,date,reference});e.target.reset();document.getElementById('detail-payment-date').value=today;renderClientFile(currentClientRow)});

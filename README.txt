@@ -71,3 +71,7 @@ CLIENT PORTAL PROTOTYPE V10 - DOCUMENT REGISTER
 - Added per-document statuses: Requested, Received, Reviewed, Needs clarification and Not required.
 - Added View file links for locally selected files while the page remains open.
 - IMPORTANT: file selections use temporary browser object URLs and are not uploaded to a server, saved persistently or secured. Use fictional test documents only.
+
+CLIENT PORTAL PROTOTYPE V11 - UPLOAD BUTTON RELIABILITY FIX
+- Changed document-add interaction to delegated click handling, with explicit validation and visible success/error feedback.
+- This remains a browser-only demo. Files are not uploaded to a secure server or persistently stored.
